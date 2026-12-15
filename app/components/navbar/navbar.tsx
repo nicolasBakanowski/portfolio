@@ -29,7 +29,7 @@ const Navbar = () => {
             }
         };
         handleScroll();
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -42,7 +42,7 @@ const Navbar = () => {
         <nav
             className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
                 scrolled || isOpen
-                    ? "bg-slate-950/80 backdrop-blur-lg border-b border-ciberblue/40 shadow-[0_0_20px_#38bdf830]"
+                    ? "bg-slate-950/95 border-b border-ciberblue/40 shadow-[0_0_20px_#38bdf830]"
                     : "bg-transparent"
             }`}
         >

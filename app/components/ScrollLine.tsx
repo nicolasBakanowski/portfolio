@@ -27,6 +27,9 @@ const SIDES: Record<string, "L" | "R"> = {
 const ScrollLine = () => {
     const wrapperRef = useRef<HTMLDivElement>(null);
     const progressRef = useRef<SVGPathElement>(null);
+    const glowRef = useRef<SVGPathElement>(null);
+    const wrapTop = useRef(0);
+    const lit = useRef<boolean[]>([]);
     const tipRef = useRef<SVGCircleElement>(null);
     const nodeRefs = useRef<(SVGCircleElement | null)[]>([]);
     const samples = useRef<{ len: number; x: number; y: number }[]>([]);
@@ -40,6 +43,7 @@ const ScrollLine = () => {
         const wrap = wrapperRef.current?.parentElement;
         if (!wrap) return;
         const base = wrap.getBoundingClientRect();
+        wrapTop.current = base.top + window.scrollY;
         const w = wrap.clientWidth;
         const h = wrap.scrollHeight;
         const margin = w < 640 ? 10 : Math.max(24, Math.min(w * 0.04, 64));
@@ -112,6 +116,8 @@ const ScrollLine = () => {
         pts.push({ len, x: end.x, y: end.y });
         samples.current = pts;
         path.style.strokeDasharray = `${len}`;
+        if (glowRef.current) glowRef.current.style.strokeDasharray = `${len}`;
+        lit.current = geo.nodes.map(() => false);
 
         nodeLens.current = geo.nodes.map((n) => {
             let best = 0;
@@ -133,11 +139,10 @@ const ScrollLine = () => {
     const update = useCallback(() => {
         const path = progressRef.current;
         const pts = samples.current;
-        const wrap = wrapperRef.current?.parentElement;
-        if (!path || !pts.length || !wrap) return;
+        if (!path || !pts.length) return;
 
-        const wrapTop = wrap.getBoundingClientRect().top + window.scrollY;
-        const target = window.scrollY + window.innerHeight * 0.6 - wrapTop;
+        // Sin lecturas de layout en el scroll: solo scrollY y valores ya calculados.
+        const target = window.scrollY + window.innerHeight * 0.6 - wrapTop.current;
 
         // Búsqueda binaria: el recorrido siempre baja, así que y crece con el largo.
         let lo = 0;
@@ -151,15 +156,18 @@ const ScrollLine = () => {
         const idx = nearBottom ? pts.length - 1 : lo;
         const drawn = pts[idx].len;
 
-        path.style.strokeDashoffset = `${totalLen.current - drawn}`;
+        const offset = `${totalLen.current - drawn}`;
+        path.style.strokeDashoffset = offset;
+        if (glowRef.current) glowRef.current.style.strokeDashoffset = offset;
         if (tipRef.current) {
-            tipRef.current.setAttribute("cx", `${pts[idx].x}`);
-            tipRef.current.setAttribute("cy", `${pts[idx].y}`);
+            tipRef.current.setAttribute("transform", `translate(${pts[idx].x} ${pts[idx].y})`);
             tipRef.current.style.opacity = drawn > 2 && drawn < totalLen.current - 2 ? "1" : "0";
         }
         nodeLens.current.forEach((l, i) => {
-            const n = nodeRefs.current[i];
-            if (n) n.classList.toggle("is-lit", drawn >= l - 1);
+            const on = drawn >= l - 1;
+            if (lit.current[i] === on) return; // solo toca el DOM cuando cambia
+            lit.current[i] = on;
+            nodeRefs.current[i]?.classList.toggle("is-lit", on);
         });
     }, []);
 
@@ -200,10 +208,26 @@ const ScrollLine = () => {
                             <stop offset="50%" stopColor="#38bdf8" />
                             <stop offset="100%" stopColor="#818cf8" />
                         </linearGradient>
+                        <radialGradient id="scroll-line-tip">
+                            <stop offset="0%" stopColor="#f0f9ff" />
+                            <stop offset="35%" stopColor="#7dd3fc" />
+                            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+                        </radialGradient>
                     </defs>
 
                     {/* Recorrido completo, apagado */}
                     <path d={geo.d} fill="none" stroke="rgba(56,189,248,0.12)" strokeWidth={2} strokeDasharray="6 8" />
+
+                    {/* Brillo: trazo ancho y translúcido debajo del pintado (en lugar de un filtro) */}
+                    <path
+                        ref={glowRef}
+                        d={geo.d}
+                        fill="none"
+                        stroke="#38bdf8"
+                        strokeOpacity={0.18}
+                        strokeWidth={9}
+                        strokeLinecap="round"
+                    />
 
                     {/* Recorrido pintado */}
                     <path
@@ -213,7 +237,6 @@ const ScrollLine = () => {
                         stroke="url(#scroll-line-gradient)"
                         strokeWidth={2.5}
                         strokeLinecap="round"
-                        className="scroll-line-progress"
                     />
 
                     {/* Puntos de cada sección */}
@@ -231,7 +254,7 @@ const ScrollLine = () => {
                     ))}
 
                     {/* Punta luminosa */}
-                    <circle ref={tipRef} r={5} className="scroll-line-tip" />
+                    <circle ref={tipRef} r={14} fill="url(#scroll-line-tip)" style={{ transition: "opacity 0.3s ease" }} />
                 </svg>
             )}
         </div>

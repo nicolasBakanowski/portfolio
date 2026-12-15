@@ -23,7 +23,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="w-full md:max-w-sm bg-slate-950/60 backdrop-blur-md border border-sky-400/30 text-white pt-4 pb-4 pl-2 pr-3 md:p-6 rounded-xl shadow-[0_10px_40px_-15px_#38bdf860]"
+            className="w-full md:max-w-sm bg-slate-950/85 border border-sky-400/30 text-white pt-4 pb-4 pl-2 pr-3 md:p-6 rounded-xl shadow-[0_10px_40px_-15px_#38bdf860]"
         >
             {/* Título */}
             <h3 className="text-lg md:text-lg font-[Orbitron]   font-semibold text-white flex items-center gap-3 sm:gap-4">

@@ -2,19 +2,34 @@
 
 import { motion } from "framer-motion";
 import TechCube from "../TechCube";
+import { useEffect, useRef, useState } from "react";
 
 const outlineBtn =
-    "text-base sm:text-lg font-medium border border-ciberblue/70 bg-sky-400/5 backdrop-blur rounded-lg px-5 py-2.5 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-sky-400/15 hover:border-ciberblue hover:shadow-[0_0_20px_#38bdf860] focus:outline-none focus:ring-2 focus:ring-ciberblue";
+    "text-base sm:text-lg font-medium border border-ciberblue/70 bg-sky-400/5 rounded-lg px-5 py-2.5 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-sky-400/15 hover:border-ciberblue hover:shadow-[0_0_20px_#38bdf860] focus:outline-none focus:ring-2 focus:ring-ciberblue";
 
 const Home = () => {
+    const ref = useRef<HTMLElement>(null);
+    const [visible, setVisible] = useState(true);
+
+    // Pausa la grilla y el cubo cuando el inicio sale de pantalla.
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
     return (
-        <section id="home" className="relative flex flex-col justify-center min-h-screen overflow-hidden px-6 pt-20 pb-10">
+        <section ref={ref} id="home" className={`${visible ? "" : "is-paused "}relative flex flex-col justify-center min-h-screen overflow-hidden px-6 pt-20 pb-10`}>
             {/* Fondo: luces, grilla en perspectiva y degradado */}
             <div className="absolute inset-0" aria-hidden>
+                <div className="grid-floor">
+                    <div className="grid-floor-plane" />
+                </div>
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.18),transparent_60%)]" />
-                <div className="animate-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl" />
-                <div className="animate-float-slow absolute top-1/3 -right-24 w-[30rem] h-[30rem] rounded-full bg-indigo-500/15 blur-3xl" />
-                <div className="grid-floor" />
+                <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.22),transparent_65%)]" />
+                <div className="absolute top-1/4 -right-40 w-[38rem] h-[38rem] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.16),transparent_65%)]" />
                 <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-b from-transparent to-ciberbackdark" />
             </div>
 
@@ -59,7 +74,7 @@ const Home = () => {
                         transition={{ duration: 1, delay: 0.3 }}
                         className="mt-6 text-slate-300 font-[Inter] text-lg sm:text-xl max-w-xl"
                     >
-                        Convierto ideas en productos web que funcionan en producción.
+                        Transformo tu idea en una solución digital a medida.
                     </motion.p>
                     <motion.a
                         href="#about"

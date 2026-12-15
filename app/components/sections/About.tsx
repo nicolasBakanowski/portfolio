@@ -58,7 +58,7 @@ const About = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: i * 0.1 }}
-                            className="flex items-center gap-4 bg-slate-950/60 backdrop-blur-md border border-sky-400/25 rounded-xl px-4 py-3 shadow-[0_0_10px_#38bdf820]"
+                            className="flex items-center gap-4 bg-slate-950/85 border border-sky-400/25 rounded-xl px-4 py-3 shadow-[0_0_10px_#38bdf820]"
                         >
                             <Icon className="w-6 h-6 text-ciberblue flex-shrink-0" />
                             <div>
