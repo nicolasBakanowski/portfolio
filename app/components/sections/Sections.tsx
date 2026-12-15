@@ -6,6 +6,7 @@ import Experience from "./Experience";
 import Projects from "./Projects";
 import Skills from "./Skills";
 import Contact from "./Contact";
+import CaseStudy from "./CaseStudy";
 
 const Sections = () => {
     return (
@@ -16,6 +17,7 @@ const Sections = () => {
                 <Home />
                 <About />
                 <Experience />
+                <CaseStudy />
                 <Projects />
                 <Skills />
                 <Contact />
