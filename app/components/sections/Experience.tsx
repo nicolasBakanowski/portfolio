@@ -3,8 +3,6 @@
 import { motion } from "framer-motion";
 import ExperienceCard from "../ExperienceCard";
 import CompanyCard from "../CompanyCard";
-import Image from "next/image";
-import { useState, useEffect } from "react";
 
 interface ExperienceItem {
   role: string;
@@ -70,43 +68,12 @@ const experiences: ExperienceItem[] = [
 ];
 
 const Experience: React.FC = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const overlayOpacityTop = Math.min(scrollY / 300, 1);
-  const overlayOpacityBottom = Math.max(0, (scrollY - 800) / 300);
-
   return (
-    <section id="experience" className="relative py-20 px-6 flex flex-col items-center text-center">
-      <div className="absolute inset-0 w-full h-full">
-        <Image
-          src="/experiencebg2.jpg"
-          alt="Background Experience"
-          quality={90}
-          className="-z-10 object-cover w-full h-full"
-          width={1920}
-          height={1080}
-        />
-      </div>
+    <section id="experience" className="relative py-24 px-6 flex flex-col items-center text-center bg-ciberbackdark overflow-hidden">
+      <div className="absolute inset-0 bg-grid" aria-hidden />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.08),transparent_70%)]" aria-hidden />
 
-      {/* Oscurecimiento permanente para mejorar el contraste */}
-      <div className="absolute inset-0 bg-black/80" />
-
-      <div
-        className="absolute inset-0 transition-all  duration-300"
-        style={{
-          background: `linear-gradient(to bottom, rgba(9, 17, 21, ${overlayOpacityTop}) 10%, rgba(9, 17, 21, 0) 50%, rgba(9, 17, 21, ${overlayOpacityBottom}) 90%)`,
-        }}
-      />
-
-      <h2 className="text-4xl md:text-5xl font-semibolt font-[Orbitron] neon-text-white mb-2 relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 drop-shadow-lg">
+      <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white mb-2 relative z-10 drop-shadow-lg">
         Mi Experiencia
       </h2>
 
@@ -115,13 +82,13 @@ const Experience: React.FC = () => {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 1 }}
-          className="w-48 h-1 bg-ciberpink shadow-[0_0_10px_#ff00ff] drop-shadow-xl"
+          className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
         />
       </div>
 
       {/* Celular: una columna con la línea a la izquierda */}
       <div className="md:hidden relative w-full max-w-md z-10 pl-8">
-        <div className="absolute left-2 top-0 w-1 h-full bg-ciberpink shadow-[0_0_10px_#ff00ff]" />
+        <div className="absolute left-2 top-0 w-0.5 h-full bg-gradient-to-b from-ciberblue via-sky-400/60 to-indigo-500/0 shadow-[0_0_10px_#38bdf8]" />
         <div className="flex flex-col space-y-8">
           {experiences.map((exp, index) => (
             <motion.div
@@ -132,7 +99,7 @@ const Experience: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="absolute -left-[30px] top-6 w-5 h-5 bg-ciberpink rounded-full border-4 border-black shadow-xl" />
+              <div className="absolute -left-[30px] top-6 w-5 h-5 bg-ciberblue rounded-full border-4 border-ciberbackdark shadow-[0_0_14px_#38bdf8]" />
               <ExperienceCard
                 role={exp.role}
                 company={exp.company}
@@ -147,7 +114,7 @@ const Experience: React.FC = () => {
 
       {/* Escritorio: línea de tiempo alternada */}
       <div className="hidden md:block relative w-full max-w-4xl z-10">
-        <div className="absolute left-1/2 transform -translate-x-1/2 w-1 shadow-[0_0_10px_#ff00ff] bg-ciberpink h-full drop-shadow-lg" />
+        <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-ciberblue via-sky-400/60 to-indigo-500/0 shadow-[0_0_10px_#38bdf8]" />
         <div className="flex flex-col space-y-12">
           {experiences.map((exp, index) => {
             const isLeft = exp.side === "left";
@@ -172,7 +139,7 @@ const Experience: React.FC = () => {
                     <CompanyCard company={exp.company} />
                   )}
                 </div>
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-ciberpink rounded-full border-4 border-black shadow-xl" />
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-ciberblue rounded-full border-4 border-ciberbackdark shadow-[0_0_14px_#38bdf8]" />
                 <div className="w-1/2 flex justify-center items-center px-4">
                   {!isLeft ? (
                     <ExperienceCard

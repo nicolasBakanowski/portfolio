@@ -13,7 +13,7 @@ const links = [
 
 const Contact = () => {
     return (
-        <section id="contact" className="relative py-24 px-6 text-center bg-ciberbackdark border-t-2 border-ciberpink/40">
+        <section id="contact" className="relative py-24 px-6 text-center bg-ciberbackdark border-t border-sky-400/20">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
                 Contacto
             </h2>
@@ -24,7 +24,7 @@ const Contact = () => {
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1 }}
-                    className="w-48 h-1 bg-ciberpink shadow-[0_0_10px_#ff00ff] drop-shadow-xl"
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
                 />
             </div>
 
@@ -45,9 +45,9 @@ const Contact = () => {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: i * 0.1 }}
-                        className="flex items-center gap-3 text-lg border-2 border-ciberpink backdrop-blur font-medium rounded-md px-5 py-3 text-white transition-all duration-300 hover:bg-ciberpinkdown hover:shadow-[0_0_15px_#c169c0]"
+                        className="flex items-center gap-3 text-lg border border-ciberblue/60 bg-sky-400/5 backdrop-blur font-medium rounded-lg px-5 py-3 text-white transition-all duration-300 hover:bg-ciberbluedown hover:shadow-[0_0_15px_#38bdf8]"
                     >
-                        <Icon className="w-5 h-5 text-ciberpink" />
+                        <Icon className="w-5 h-5 text-ciberblue" />
                         {label}
                     </motion.a>
                 ))}

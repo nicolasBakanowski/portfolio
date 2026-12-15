@@ -12,7 +12,7 @@ const facts = [
 
 const About = () => {
     return (
-        <section id="about" className="relative py-20 px-6 text-center bg-ciberbackdark">
+        <section id="about" className="relative py-24 px-6 text-center bg-ciberbackdark overflow-hidden">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
                 Sobre mí
             </h2>
@@ -23,7 +23,7 @@ const About = () => {
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1 }}
-                    className="w-48 h-1 bg-ciberpink shadow-[0_0_10px_#ff00ff] drop-shadow-xl"
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
                 />
             </div>
 
@@ -37,7 +37,7 @@ const About = () => {
                 >
                     <p>
                         Soy <span className="text-white font-semibold">Fullstack Developer</span> y me especializo en{" "}
-                        <span className="text-ciberpink">React, Next.js, TypeScript, Node.js y Python</span>. Me gusta
+                        <span className="text-ciberblue">React, Next.js, TypeScript, Node.js y Python</span>. Me gusta
                         construir productos completos: desde la interfaz y la experiencia de usuario hasta las APIs, las
                         bases de datos, la autenticación y el deploy.
                     </p>
@@ -58,9 +58,9 @@ const About = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: i * 0.1 }}
-                            className="flex items-center gap-4 bg-black/75 border border-ciberpink/50 rounded-lg px-4 py-3 shadow-[0_0_10px_#c169c030]"
+                            className="flex items-center gap-4 bg-slate-950/60 backdrop-blur-md border border-sky-400/25 rounded-xl px-4 py-3 shadow-[0_0_10px_#38bdf820]"
                         >
-                            <Icon className="w-6 h-6 text-ciberpink flex-shrink-0" />
+                            <Icon className="w-6 h-6 text-ciberblue flex-shrink-0" />
                             <div>
                                 <p className="font-[Orbitron] text-white text-sm">{title}</p>
                                 <p className="font-[Inter] text-gray-400 text-sm">{text}</p>

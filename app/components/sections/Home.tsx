@@ -1,111 +1,104 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { useState, useEffect } from "react";
+import TechCube from "../TechCube";
+
+const outlineBtn =
+    "text-base sm:text-lg font-medium border border-ciberblue/70 bg-sky-400/5 backdrop-blur rounded-lg px-5 py-2.5 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-sky-400/15 hover:border-ciberblue hover:shadow-[0_0_20px_#38bdf860] focus:outline-none focus:ring-2 focus:ring-ciberblue";
 
 const Home = () => {
-    const [scrollY, setScrollY] = useState(0);
-
-    // Detectar el scroll y actualizar el valor de scrollY
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrollY(window.scrollY);
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    // Calcular la opacidad en función del scroll
-    const overlayOpacity = Math.min(scrollY / 500, 1); // Esto hará que se oscurezca más rápido, ajustable
-
     return (
-        <section id="home" className="relative flex flex-col justify-center items-center h-screen text-center px-6">
-            {/* Imagen de fondo optimizada */}
-            <div className="absolute inset-0 w-full h-full">
-                <Image
-                    src="/experiencebg.webp"
-                    alt=""
-                    quality={90}
-                    className="-z-10 object-cover w-full h-full"
-                    width={1920}
-                    height={1080}
-                />
+        <section id="home" className="relative flex flex-col justify-center min-h-screen overflow-hidden px-6 pt-20 pb-10 bg-ciberbackdark">
+            {/* Fondo: luces, grilla en perspectiva y degradado */}
+            <div className="absolute inset-0" aria-hidden>
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.18),transparent_60%)]" />
+                <div className="animate-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl" />
+                <div className="animate-float-slow absolute top-1/3 -right-24 w-[30rem] h-[30rem] rounded-full bg-indigo-500/15 blur-3xl" />
+                <div className="grid-floor" />
+                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-b from-transparent to-ciberbackdark" />
             </div>
 
-            {/* Overlay para mejorar contraste con oscurecimiento inicial */}
-            <div className="absolute inset-0 bg-black/75" />
+            <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-12 items-center">
+                {/* Texto */}
+                <div className="text-left">
+                    <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="inline-flex items-center gap-2 mb-6 rounded-full border border-ciberblue/40 bg-sky-400/10 px-4 py-1.5 font-[Inter] text-sm text-sky-100"
+                    >
+                        <span className="relative flex h-2.5 w-2.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ciberblue opacity-75" />
+                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ciberblue" />
+                        </span>
+                        Abierto a nuevas oportunidades
+                    </motion.div>
 
-            {/* Overlay con gradiente que oscurece más al hacer scroll */}
-            <div
-                className="absolute inset-0 transition-all duration-300"
-                style={{
-                    background: `linear-gradient(to bottom, rgba(9, 17, 21, 0) 0%, rgba(9, 17, 21, ${overlayOpacity}) 100%)`,
-                }}
-            />
-
-            {/* Contenido */}
-            <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-start px-6">
-                {/* Sección de texto a la izquierda */}
-                <div className="text-left w-full max-w-2xl px-4">
                     <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 1 }}
-                        className="mb-4 font-[Orbitron] text-ciberpink text-sm sm:text-base tracking-widest uppercase"
+                        className="mb-3 font-[Orbitron] text-ciberblue text-sm sm:text-base tracking-[0.25em] uppercase"
                     >
-                        Nicolas Bakanowski · Fullstack Developer
+                        Nicolas Bakanowski
                     </motion.p>
                     <motion.h1
-                        initial={{ opacity: 0, y: -50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1 }}
-                        className="text-3xl sm:text-5xl md:text-6xl lg:text-6xl font-semibolt font-[Orbitron] neon-text-white"
-                    >
-                        Construyo productos web de punta a punta
-                    </motion.h1>
-                    <motion.p
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1.5, delay: 0.5 }}
-                        className="mt-6 text-gray-200 font-[Inter] text-base sm:text-lg md:text-xl max-w-2xl mx-auto"
+                        transition={{ duration: 0.9 }}
+                        className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-[Orbitron] leading-tight text-white"
                     >
-                        Fullstack Developer especializado en React, Next.js, TypeScript, Node.js y Python. Creé y vendí un SaaS, y desarrollé e-commerce, plataformas de reservas y sistemas de gestión en producción.
+                        Construyo productos web{" "}
+                        <span className="bg-gradient-to-r from-sky-300 via-ciberblue to-indigo-400 bg-clip-text text-transparent">
+                            de punta a punta
+                        </span>
+                    </motion.h1>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 0.3 }}
+                        className="mt-6 text-slate-300 font-[Inter] text-base sm:text-lg max-w-xl"
+                    >
+                        Fullstack Developer especializado en React, Next.js, TypeScript, Node.js y Python. Creé y vendí un
+                        SaaS, y desarrollé e-commerce, plataformas de reservas y sistemas de gestión en producción.
                     </motion.p>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 0.6 }}
+                        className="flex flex-col sm:flex-row gap-4 pt-10 w-full sm:w-auto"
+                    >
+                        <a
+                            href="/Nicolas-Bakanowski-CV.pdf"
+                            download
+                            className="text-base sm:text-lg font-semibold bg-ciberblue text-slate-950 rounded-lg px-5 py-2.5 text-center whitespace-nowrap transition-all duration-300 hover:bg-sky-300 shadow-[0_0_20px_#38bdf860] hover:shadow-[0_0_30px_#38bdf8]"
+                        >
+                            Descargar CV
+                        </a>
+                        <a href="#projects" className={outlineBtn}>
+                            Ver proyectos
+                        </a>
+                        <a href="#contact" className={outlineBtn}>
+                            Contáctame
+                        </a>
+                    </motion.div>
                 </div>
 
-                {/* Sección de botones a la derecha */}
-                <div className="flex flex-col sm:flex-row gap-4 pt-10 px-4 w-full sm:w-auto">
-                    <motion.a
-                        href="#contact"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1.2, delay: 1 }}
-                        className="text-base sm:text-lg border-ciberpink backdrop-blur font-medium border-2 rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black  hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-50"
-                    >
-                        Contáctame
-                    </motion.a>
-                    <motion.a
-                        href="#projects"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1.2, delay: 1 }}
-                        className="text-base sm:text-lg backdrop-blur border-ciberpink font-medium border-2  rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-100"
-                    >
-                        Ver proyectos
-                    </motion.a>
-                    <motion.a
-                        href="/Nicolas-Bakanowski-CV.pdf"
-                        download
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1.2, delay: 1.2 }}
-                        className="text-base sm:text-lg bg-ciberpink text-black font-bold border-2 border-ciberpink rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-pink-400 hover:shadow-[0_0_15px_#c169c0]"
-                    >
-                        Descargar CV
-                    </motion.a>
-                </div>
+                {/* Cubo 3D */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1.2, delay: 0.4 }}
+                    className="flex justify-center lg:justify-end -mt-4 sm:mt-0"
+                >
+                    <div className="sm:hidden">
+                        <TechCube size={110} />
+                    </div>
+                    <div className="hidden sm:block">
+                        <TechCube size={170} />
+                    </div>
+                </motion.div>
             </div>
         </section>
     );
