@@ -45,3 +45,10 @@ body {
   --color-ciberpinkdown: #572f56;
   --color-ciberbackdark: #0e0e1c;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 64px;
+}

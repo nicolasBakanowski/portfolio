@@ -3,85 +3,108 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
-const sections = ["Home", "Projects", "About", "Contact"];
+const sections = [
+    { id: "home", label: "Inicio" },
+    { id: "about", label: "Sobre mí" },
+    { id: "experience", label: "Experiencia" },
+    { id: "projects", label: "Proyectos" },
+    { id: "skills", label: "Tecnologías" },
+    { id: "contact", label: "Contacto" },
+];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState("Home");
+    const [active, setActive] = useState("home");
+    const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
-            const scrollPosition = window.scrollY + 100;
-
-            sections.forEach((section) => {
-                const sectionElement = document.getElementById(section.toLowerCase());
-                if (sectionElement) {
-                    const { offsetTop, offsetHeight } = sectionElement;
-                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                        setActiveSection(section);
-                    }
+            const pos = window.scrollY + 120;
+            setScrolled(window.scrollY > 40);
+            for (const { id } of sections) {
+                const el = document.getElementById(id);
+                if (el && pos >= el.offsetTop && pos < el.offsetTop + el.offsetHeight) {
+                    setActive(id);
                 }
-            });
+            }
         };
-
+        handleScroll();
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    return (
-        <nav className="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-lg border-b-2 border-cyber-blue shadow-[0_0_15px_var(--cyber-blue)] z-50">
-            <div className="container mx-auto flex justify-between items-center p-4">
+    const linkClass = (id: string) =>
+        `relative font-[Inter] text-sm tracking-wide transition duration-300 ${
+            active === id ? "text-ciberpink" : "text-gray-300 hover:text-white"
+        }`;
 
-                {/* Desktop Menu */}
-                <ul className="hidden md:flex space-x-6">
-                    {sections.map((item) => (
-                        <li key={item}>
-                            <a
-                                href={`#${item.toLowerCase()}`}
-                                className={`relative uppercase text-sm tracking-wider transition duration-300 neon-hover ${activeSection === item ? "text-cyber-blue neon-active" : "text-cyber-green hover:text-cyber-blue"
-                                    }`}
-                            >
-                                {item}
-                                {activeSection === item && (
-                                    <span className="absolute left-0 bottom-0 w-full h-0.5 bg-cyber-blue transition-all duration-300"></span>
+    return (
+        <nav
+            className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
+                scrolled || isOpen
+                    ? "bg-black/85 backdrop-blur-lg border-b border-ciberpink/40 shadow-[0_0_15px_#c169c040]"
+                    : "bg-transparent"
+            }`}
+        >
+            <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+                <a href="#home" className="font-[Orbitron] text-white text-lg tracking-widest">
+                    N<span className="text-ciberpink">B</span>
+                </a>
+
+                {/* Escritorio */}
+                <ul className="hidden md:flex items-center space-x-7">
+                    {sections.map(({ id, label }) => (
+                        <li key={id}>
+                            <a href={`#${id}`} className={linkClass(id)}>
+                                {label}
+                                {active === id && (
+                                    <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-ciberpink shadow-[0_0_6px_#ff00ff]" />
                                 )}
                             </a>
                         </li>
                     ))}
+                    <li>
+                        <a
+                            href="/Nicolas-Bakanowski-CV.pdf"
+                            download
+                            className="font-[Inter] text-sm font-semibold bg-ciberpink text-black rounded px-3 py-1.5 hover:bg-pink-400 transition"
+                        >
+                            CV
+                        </a>
+                    </li>
                 </ul>
 
-                {/* Mobile Menu Button */}
+                {/* Botón celular */}
                 <button
-                    className="md:hidden text-cyber-green hover:text-cyber-blue transition duration-300"
+                    className="md:hidden text-white hover:text-ciberpink transition"
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
                 >
-                    {isOpen ? <X size={28} /> : <Menu size={28} />}
+                    {isOpen ? <X size={26} /> : <Menu size={26} />}
                 </button>
             </div>
 
-            {/* Mobile Menu */}
-            <div
-                className={`absolute top-full left-0 w-full bg-black/90 backdrop-blur-lg border-t-2 border-cyber-blue shadow-[0_0_15px_var(--cyber-blue)] transition-transform duration-500 ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-                    }`}
-            >
-                <ul className="flex flex-col items-center py-4 space-y-4">
-                    {sections.map((item) => (
-                        <li key={item}>
-                            <a
-                                href={`#${item.toLowerCase()}`}
-                                className={`uppercase text-sm tracking-wider transition duration-300 neon-hover ${activeSection === item ? "text-cyber-blue neon-active" : "text-cyber-green hover:text-cyber-blue"
-                                    }`}
-                                onClick={() => {
-                                    setIsOpen(false);
-                                    setActiveSection(item);
-                                }}
-                            >
-                                {item}
+            {/* Menú celular */}
+            {isOpen && (
+                <ul className="md:hidden flex flex-col items-center pb-6 space-y-5 bg-black/85">
+                    {sections.map(({ id, label }) => (
+                        <li key={id}>
+                            <a href={`#${id}`} className={linkClass(id)} onClick={() => setIsOpen(false)}>
+                                {label}
                             </a>
                         </li>
                     ))}
+                    <li>
+                        <a
+                            href="/Nicolas-Bakanowski-CV.pdf"
+                            download
+                            className="font-[Inter] text-sm font-semibold bg-ciberpink text-black rounded px-4 py-2"
+                        >
+                            Descargar CV
+                        </a>
+                    </li>
                 </ul>
-            </div>
+            )}
         </nav>
     );
 };
