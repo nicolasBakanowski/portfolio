@@ -1,13 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaEnvelope, FaFileDownload, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 
 const links = [
     { label: "Email", href: "mailto:nicolasbakanowski@gmail.com", icon: FaEnvelope },
     { label: "LinkedIn", href: "https://linkedin.com/in/nicolasbakanowski", icon: FaLinkedin },
     { label: "GitHub", href: "https://github.com/nicolasBakanowski", icon: FaGithub },
     { label: "WhatsApp", href: "https://wa.me/543584379276", icon: FaWhatsapp },
+    { label: "Descargar CV", href: "/Nicolas-Bakanowski-CV.pdf", icon: FaFileDownload },
 ];
 
 const Contact = () => {

@@ -119,7 +119,34 @@ const Experience: React.FC = () => {
         />
       </div>
 
-      <div className="relative w-full max-w-4xl z-10">
+      {/* Celular: una columna con la línea a la izquierda */}
+      <div className="md:hidden relative w-full max-w-md z-10 pl-8">
+        <div className="absolute left-2 top-0 w-1 h-full bg-ciberpink shadow-[0_0_10px_#ff00ff]" />
+        <div className="flex flex-col space-y-8">
+          {experiences.map((exp, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div className="absolute -left-[30px] top-6 w-5 h-5 bg-ciberpink rounded-full border-4 border-black shadow-xl" />
+              <ExperienceCard
+                role={exp.role}
+                company={exp.company}
+                achievements={exp.achievements}
+                startDate={exp.startDate}
+                endDate={exp.endDate}
+              />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Escritorio: línea de tiempo alternada */}
+      <div className="hidden md:block relative w-full max-w-4xl z-10">
         <div className="absolute left-1/2 transform -translate-x-1/2 w-1 shadow-[0_0_10px_#ff00ff] bg-ciberpink h-full drop-shadow-lg" />
         <div className="flex flex-col space-y-12">
           {experiences.map((exp, index) => {
@@ -132,7 +159,7 @@ const Experience: React.FC = () => {
                 transition={{ duration: 1, delay: index * 0.3 }}
                 className="relative flex justify-between"
               >
-                <div className="w-1/2 flex justify-center items-center">
+                <div className="w-1/2 flex justify-center items-center px-4">
                   {isLeft ? (
                     <ExperienceCard
                       role={exp.role}
@@ -146,7 +173,7 @@ const Experience: React.FC = () => {
                   )}
                 </div>
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-ciberpink rounded-full border-4 border-black shadow-xl" />
-                <div className="w-1/2 flex justify-center items-center">
+                <div className="w-1/2 flex justify-center items-center px-4">
                   {!isLeft ? (
                     <ExperienceCard
                       role={exp.role}

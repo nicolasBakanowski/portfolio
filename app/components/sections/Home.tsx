@@ -25,8 +25,8 @@ const Home = () => {
             {/* Imagen de fondo optimizada */}
             <div className="absolute inset-0 w-full h-full">
                 <Image
-                    src="/backgroundHome.jpg"
-                    alt="Cyberpunk Background"
+                    src="/experiencebg.webp"
+                    alt=""
                     quality={90}
                     className="-z-10 object-cover w-full h-full"
                     width={1920}
@@ -63,26 +63,26 @@ const Home = () => {
                         transition={{ duration: 1 }}
                         className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibolt font-[Orbitron] neon-text-white"
                     >
-                        Desarrollo Web y Móvil a Tu Medida
+                        Construyo productos web de punta a punta
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.5, delay: 0.5 }}
-                        className="mt-6 neon-text-white font-[Inter] text-base sm:text-lg md:text-xl max-w-2xl mx-auto"
+                        className="mt-6 text-gray-200 font-[Inter] text-base sm:text-lg md:text-xl max-w-2xl mx-auto"
                     >
-                        Construyo productos web y SaaS de punta a punta con React, Next.js, Node.js y Python.
+                        Fullstack Developer especializado en React, Next.js, TypeScript, Node.js y Python. Creé y vendí un SaaS, y desarrollé e-commerce, plataformas de reservas y sistemas de gestión en producción.
                     </motion.p>
                 </div>
 
                 {/* Sección de botones a la derecha */}
-                <div className="flex flex-col pt-10 md:flex-row space-y-8 md:space-y-0 md:space-x-4">
+                <div className="flex flex-col pt-10 md:flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-4 w-full md:w-auto">
                     <motion.a
                         href="#contact"
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1.2, delay: 1 }}
-                        className="text-lg sm:text-xl md:text-2xl border-ciberpink backdrop-blur font-medium border-2 rounded-md px-3 py-2  transition-all duration-300 hover:bg-ciberpinkdown hover:text-black  hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-50"
+                        className="text-lg sm:text-xl md:text-2xl border-ciberpink backdrop-blur font-medium border-2 rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black  hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-50"
                     >
                         Contáctame
                     </motion.a>
@@ -91,9 +91,19 @@ const Home = () => {
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1.2, delay: 1 }}
-                        className="text-lg sm:text-xl md:text-2xl backdrop-blur border-ciberpink font-medium border-2  rounded-md px-3 py-2  transition-all duration-300 hover:bg-ciberpinkdown hover:text-black hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-100"
+                        className="text-lg sm:text-xl md:text-2xl backdrop-blur border-ciberpink font-medium border-2  rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-100"
                     >
-                        Sigue Explorando
+                        Ver proyectos
+                    </motion.a>
+                    <motion.a
+                        href="/Nicolas-Bakanowski-CV.pdf"
+                        download
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1.2, delay: 1.2 }}
+                        className="text-lg sm:text-xl md:text-2xl bg-ciberpink text-black font-bold border-2 border-ciberpink rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-pink-400 hover:shadow-[0_0_15px_#c169c0]"
+                    >
+                        Descargar CV
                     </motion.a>
                 </div>
             </div>
