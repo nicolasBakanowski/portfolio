@@ -20,9 +20,8 @@ const SIDES: Record<string, "L" | "R"> = {
     home: "L",
     about: "R",
     experience: "L",
-    case: "R",
-    projects: "L",
-    skills: "R",
+    projects: "R",
+    skills: "L",
 };
 
 const ScrollLine = () => {
@@ -80,15 +79,12 @@ const ScrollLine = () => {
             nodes.push({ x, y: sTop });
         }
 
-        // Final: junto al encabezado de Contacto.
+        // Final: sobre el título de Contacto, en el centro.
         const contact = document.getElementById("contact");
         if (contact) {
-            const header = contact.querySelector("header");
-            const hx = header ? header.getBoundingClientRect().left - base.left - 28 : w / 2;
-            const x = w < 640 ? margin : Math.max(margin, hx);
-            const y = (header ? top(header) : top(contact) + 40) + 10;
-            runs.push({ x, y1: y, y2: y + 1 });
-            nodes.push({ x, y: y + 1 });
+            const y = top(contact) + 40;
+            runs.push({ x: w / 2, y1: y, y2: y + 1 });
+            nodes.push({ x: w / 2, y: y + 1 });
         }
 
         if (runs.length < 2) return;

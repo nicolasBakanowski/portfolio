@@ -1,6 +1,5 @@
 "use client";
 
-import SectionHeader from "../SectionHeader";
 import { motion } from "framer-motion";
 import { FaEnvelope, FaFileDownload, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 
@@ -14,15 +13,28 @@ const links = [
 
 const Contact = () => {
     return (
-        <section id="contact" className="relative py-24 px-6 border-t border-sky-400/20">
-            <SectionHeader number="06" title="Contacto" kicker="Disponible para propuestas laborales y proyectos." />
+        <section id="contact" className="relative py-24 px-6 text-center border-t border-sky-400/20">
+            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
+                Contacto
+            </h2>
 
-            <div className="relative max-w-5xl mx-auto">
-            <p className="font-[Inter] text-slate-400 text-base max-w-xl mb-10">
-                Río Cuarto, Argentina · Trabajo remoto · Respuesta dentro de las 24 horas
+            <div className="w-full flex justify-center my-10">
+                <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1 }}
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
+                />
+            </div>
+
+            <p className="font-[Inter] text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10">
+                Disponible para propuestas laborales y proyectos.
+                <br />
+                <span className="text-gray-400 text-sm">Río Cuarto, Argentina · Trabajo remoto · Respuesta dentro de las 24 horas</span>
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center gap-4">
                 {links.map(({ label, href, icon: Icon }, i) => (
                     <motion.a
                         key={label}
@@ -41,9 +53,7 @@ const Contact = () => {
                 ))}
             </div>
 
-            </div>
-
-            <p className="mt-20 text-center font-[family-name:var(--font-geist-mono)] text-xs text-slate-600">© {new Date().getFullYear()} Nicolas Bakanowski</p>
+            <p className="mt-16 font-[Inter] text-xs text-gray-500">© {new Date().getFullYear()} Nicolas Bakanowski</p>
         </section>
     );
 };
