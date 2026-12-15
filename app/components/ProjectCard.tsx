@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import Image from "next/image";
 
 interface ProjectCardProps {
     title: string;
@@ -9,9 +10,10 @@ interface ProjectCardProps {
     tags: string[];
     link?: string;
     badge?: string;
+    image?: string;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, tags, link, badge }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, tags, link, badge, image }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -24,7 +26,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                     onClick={() => setIsOpen(true)}
                 >
                     <div className="absolute top-0 left-0 w-full h-10 shadow-[0_0_10px_#c169c0] flex items-center justify-between px-4">
-                        <h3 className="text-lg font-bold font-[Orbitron] neon-text-white">{title}</h3>
+                        <h3 className="text-lg font-bold font-[Orbitron] text-white">{title}</h3>
                         {badge && (
                             <span className="text-[10px] uppercase tracking-wider border border-ciberpink text-ciberpink rounded px-1.5 py-0.5">
                                 {badge}
@@ -59,6 +61,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                         transition={{ duration: 0.4, ease: "easeOut" }}
                         onClick={(e) => e.stopPropagation()}
                     >
+                        {image && (
+                            <Image src={image} alt={`Captura de ${title}`} width={800} height={450} className="rounded-md mb-5 border border-ciberpink/40" />
+                        )}
                         <h3 className="text-2xl font-bold font-[Orbitron] neon-text-white mb-4">{title}</h3>
                         <p className="text-gray-300 text-base font-[Inter] mb-5">{details}</p>
                         <div className="flex flex-wrap justify-center gap-2 mb-6">
