@@ -1,5 +1,6 @@
 "use client";
 
+import SectionHeader from "../SectionHeader";
 import { motion } from "framer-motion";
 import ExperienceCard from "../ExperienceCard";
 import CompanyCard from "../CompanyCard";
@@ -73,18 +74,7 @@ const Experience: React.FC = () => {
       <div className="absolute inset-0 bg-grid" aria-hidden />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.08),transparent_70%)]" aria-hidden />
 
-      <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white mb-2 relative z-10 drop-shadow-lg">
-        Mi Experiencia
-      </h2>
-
-      <div className="w-full  flex justify-center my-10 relative z-10">
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1 }}
-          className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
-        />
-      </div>
+      <SectionHeader number="02" title="Experiencia" kicker="Seis años entre empresas, clientes y productos propios." />
 
       {/* Celular: una columna con la línea a la izquierda */}
       <div className="md:hidden relative w-full max-w-md z-10 pl-8">

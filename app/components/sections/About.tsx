@@ -1,73 +1,86 @@
 "use client";
 
+import SectionHeader from "../SectionHeader";
 import { motion } from "framer-motion";
-import { FaGraduationCap, FaMapMarkerAlt, FaRocket, FaLayerGroup } from "react-icons/fa";
+import Image from "next/image";
+
+// Foto de perfil (en /public). Si se pone en null, se muestra el monograma "NB".
+const PHOTO: string | null = "/nicolas.jpg";
 
 const facts = [
-    { icon: FaRocket, title: "Desde 2020", text: "desarrollando software de forma profesional" },
-    { icon: FaLayerGroup, title: "Frontend + Backend", text: "de la idea al deploy en producción" },
-    { icon: FaGraduationCap, title: "Técnico Superior", text: "en Desarrollo de Software · ITEC Río Cuarto" },
-    { icon: FaMapMarkerAlt, title: "Río Cuarto, Argentina", text: "disponible para trabajo remoto" },
+    { label: "Base", value: "Río Cuarto, Argentina · UTC−3" },
+    { label: "Modalidad", value: "Remoto" },
+    { label: "Formación", value: "Técnico Superior en Desarrollo de Software" },
+    { label: "Desde", value: "2020" },
+    { label: "Ahora", value: "Construyendo Lubrix" },
 ];
 
 const About = () => {
     return (
-        <section id="about" className="relative py-24 px-6 text-center overflow-hidden">
-            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
-                Sobre mí
-            </h2>
+        <section id="about" className="relative py-24 px-6 overflow-hidden">
+            <SectionHeader number="01" title="Sobre mí" kicker="Antes de escribir código, entiendo cómo trabaja quien lo va a usar." />
 
-            <div className="w-full flex justify-center my-10">
-                <motion.div
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1 }}
-                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
-                />
-            </div>
-
-            <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-10 items-center text-left">
+            <div className="relative max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 items-start text-left">
+                {/* Foto o monograma */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="lg:col-span-3 font-[Inter] text-gray-300 text-base md:text-lg leading-relaxed space-y-4"
+                    className="relative mx-auto lg:mx-0 w-56 sm:w-64"
                 >
-                    <p>
-                        Soy <span className="text-white font-semibold">Fullstack Developer</span> y me especializo en{" "}
-                        <span className="text-ciberblue">React, Next.js, TypeScript, Node.js y Python</span>. Me gusta
-                        construir productos completos: desde la interfaz y la experiencia de usuario hasta las APIs, las
-                        bases de datos, la autenticación y el deploy.
-                    </p>
-                    <p>
-                        Trabajé en plataformas de reservas de viaje, e-commerce, venta de entradas y sistemas de gestión.
-                        Creé y vendí <span className="text-white font-semibold">AyreFren</span>, un SaaS para talleres, y hoy
-                        desarrollo <span className="text-white font-semibold">Lubrix</span>, un software de gestión para
-                        lubricentros.
-                    </p>
-                    <p>Me enfoco en entregar soluciones mantenibles, que funcionen bien en producción y resuelvan necesidades reales del negocio.</p>
+                    <div className="absolute -inset-3 rounded-2xl border border-ciberblue/30 translate-x-3 translate-y-3" aria-hidden />
+                    <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-sky-400/40 bg-slate-900">
+                        {PHOTO ? (
+                            <>
+                                <Image src={PHOTO} alt="Foto de Nicolas Bakanowski" fill sizes="256px" className="object-cover" priority={false} />
+                                <div className="absolute inset-0 bg-gradient-to-t from-ciberbackdark/70 via-transparent to-transparent" aria-hidden />
+                            </>
+                        ) : (
+                            <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(56,189,248,0.25),transparent_60%)]">
+                                <span className="font-[Orbitron] text-6xl text-white">
+                                    N<span className="text-ciberblue">B</span>
+                                </span>
+                            </div>
+                        )}
+                    </div>
                 </motion.div>
 
-                <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    {facts.map(({ icon: Icon, title, text }, i) => (
-                        <motion.div
-                            key={title}
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: i * 0.1 }}
-                            className="flex items-center gap-4 bg-slate-950/85 border border-sky-400/25 rounded-xl px-4 py-3 shadow-[0_0_10px_#38bdf820]"
-                        >
-                            <Icon className="w-6 h-6 text-ciberblue flex-shrink-0" />
-                            <div>
-                                <p className="font-[Orbitron] text-white text-sm">{title}</p>
-                                <p className="font-[Inter] text-gray-400 text-sm">{text}</p>
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
+                >
+                    <div className="font-[Inter] text-slate-300 text-base md:text-lg leading-relaxed space-y-5">
+                        <p>
+                            Soy Nicolas, desarrollador fullstack. Empecé en 2020 haciendo sistemas de gestión y desde
+                            entonces trabajé en e-commerce, venta de entradas, reservas de viaje y software para talleres.
+                        </p>
+                        <p>
+                            Lo que más me importa es que lo que construyo{" "}
+                            <span className="text-white">se use de verdad</span>. Por eso, antes de diseñar una pantalla,
+                            me fijo cómo trabaja la gente. Cuando hice AyreFren fui al taller a ver cómo organizaban cada
+                            trabajo, y armé el sistema alrededor de esa forma de trabajar, no al revés.
+                        </p>
+                        <p>
+                            Hoy trabajo principalmente con{" "}
+                            <span className="text-ciberblue">React, Next.js, TypeScript, Node.js y Python</span>, y estoy
+                            construyendo Lubrix, un software de gestión para lubricentros.
+                        </p>
+                    </div>
+
+                    <dl className="mt-10 border-t border-sky-400/15">
+                        {facts.map(({ label, value }) => (
+                            <div key={label} className="flex gap-6 py-3 border-b border-sky-400/15">
+                                <dt className="w-24 flex-shrink-0 font-[family-name:var(--font-geist-mono)] text-xs uppercase tracking-widest text-slate-500 pt-1">
+                                    {label}
+                                </dt>
+                                <dd className="font-[Inter] text-slate-200">{value}</dd>
                             </div>
-                        </motion.div>
-                    ))}
-                </div>
+                        ))}
+                    </dl>
+                </motion.div>
             </div>
         </section>
     );
