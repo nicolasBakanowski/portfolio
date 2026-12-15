@@ -55,7 +55,7 @@ const projects = [
 
 const Projects = () => {
     return (
-        <section id="projects" className="relative py-20 px-6 text-center bg-ciberbackdark">
+        <section id="projects" className="relative py-24 px-6 text-center bg-ciberbackdark overflow-hidden">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
                 Mis Proyectos
             </h2>
@@ -66,7 +66,7 @@ const Projects = () => {
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1 }}
-                    className="w-48 h-1 bg-ciberpink shadow-[0_0_10px_#ff00ff] drop-shadow-xl"
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
                 />
             </div>
 

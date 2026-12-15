@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0e0e1c;
-  --foreground: #ededed;
+  --background: #060d1a;
+  --foreground: #e6edf5;
 }
 
 @theme inline {
@@ -12,43 +12,152 @@
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@keyframes neon-glow {
-  0% {
-    text-shadow: 0 0 3px var(--neon-color), 0 0 6px var(--neon-color), 0 0 9px var(--neon-color), 0 0 12px var(--neon-color), 0 0 15px var(--neon-color), 0 0 18px var(--neon-color), 0 0 21px var(--neon-color);
-  }
-  50% {
-    text-shadow: 0 0 3px var(--neon-color), 0 0 6px var(--neon-color), 0 0 9px var(--neon-color), 0 0 12px var(--neon-color), 0 0 15px var(--neon-color), 0 0 18px var(--neon-color), 0 0 21px var(--neon-color);
-  }
-  100% {
-    text-shadow: 0 0 3px var(--neon-color), 0 0 6px var(--neon-color), 0 0 9px var(--neon-color), 0 0 12px var(--neon-color), 0 0 15px var(--neon-color), 0 0 18px var(--neon-color), 0 0 21px var(--neon-color);
-  }
-}
-
-.neon-text-white {
-  color: white; /* Cambiar el color del texto a negro */
-  --neon-color: #d8dcfd42; /* Cambiar el color del resplandor */
-  animation: neon-glow 1.5s ease-in-out infinite;
-}
-.neon-text-black {
-  color: black; /* Cambiar el color del texto a negro */
-  --neon-color: #f881ee; /* Cambiar el color del resplandor */
-  animation: neon-glow 1.5s ease-in-out infinite;
-}
 @theme {
-  --color-ciberpink: #c169c0;
-  --color-ciberpinkdown: #572f56;
-  --color-ciberbackdark: #0e0e1c;
+  --color-ciberblue: #38bdf8;
+  --color-ciberbluedown: #0c4a6e;
+  --color-ciberbackdark: #060d1a;
 }
+
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
 section[id] {
   scroll-margin-top: 64px;
+}
+
+/* Títulos con brillo celeste suave */
+.neon-text-white {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.45), 0 0 32px rgba(56, 189, 248, 0.2);
+}
+
+/* Fondo con grilla sutil para las secciones */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---------- Grilla 3D en perspectiva (inicio) ---------- */
+.grid-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 55%;
+  perspective: 420px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, black 35%, transparent 100%);
+  mask-image: linear-gradient(to top, black 35%, transparent 100%);
+}
+
+.grid-floor::before {
+  content: "";
+  position: absolute;
+  inset: -100% 0 0 0;
+  transform: rotateX(62deg);
+  transform-origin: bottom;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.45) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-move 2.4s linear infinite;
+}
+
+@keyframes grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 56px; }
+}
+
+/* ---------- Cubo 3D ---------- */
+.cube-scene {
+  perspective: 900px;
+}
+
+.cube {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cube-spin 18s linear infinite;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.08));
+  box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.18), 0 0 18px rgba(56, 189, 248, 0.15);
+  backdrop-filter: blur(2px);
+  border-radius: 14px;
+  backface-visibility: visible;
+}
+
+@keyframes cube-spin {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+}
+
+.orbit-a { animation: orbit-a 14s linear infinite; }
+.orbit-b { animation: orbit-b 20s linear infinite; }
+
+@keyframes orbit-a {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+@keyframes orbit-b {
+  from { transform: rotateY(68deg) rotateZ(0deg); }
+  to { transform: rotateY(68deg) rotateZ(-360deg); }
+}
+
+.orbit-dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+/* ---------- Luces flotantes ---------- */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -24px, 0); }
+}
+
+.animate-float { animation: float 9s ease-in-out infinite; }
+.animate-float-slow { animation: float 14s ease-in-out infinite; }
+
+/* Menos movimiento para quien lo prefiera */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grid-floor::before,
+  .cube,
+  .orbit-a,
+  .orbit-b,
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
 }
