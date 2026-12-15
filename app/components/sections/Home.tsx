@@ -46,7 +46,7 @@ const Home = () => {
             />
 
             {/* Contenido */}
-            <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-6">
+            <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-start px-6">
                 {/* Sección de texto a la izquierda */}
                 <div className="text-left w-full max-w-2xl px-4">
                     <motion.p
@@ -61,7 +61,7 @@ const Home = () => {
                         initial={{ opacity: 0, y: -50 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1 }}
-                        className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibolt font-[Orbitron] neon-text-white"
+                        className="text-3xl sm:text-5xl md:text-6xl lg:text-6xl font-semibolt font-[Orbitron] neon-text-white"
                     >
                         Construyo productos web de punta a punta
                     </motion.h1>
@@ -76,13 +76,13 @@ const Home = () => {
                 </div>
 
                 {/* Sección de botones a la derecha */}
-                <div className="flex flex-col pt-10 md:flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-4 w-full md:w-auto">
+                <div className="flex flex-col sm:flex-row gap-4 pt-10 px-4 w-full sm:w-auto">
                     <motion.a
                         href="#contact"
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1.2, delay: 1 }}
-                        className="text-lg sm:text-xl md:text-2xl border-ciberpink backdrop-blur font-medium border-2 rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black  hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-50"
+                        className="text-base sm:text-lg border-ciberpink backdrop-blur font-medium border-2 rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black  hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-50"
                     >
                         Contáctame
                     </motion.a>
@@ -91,7 +91,7 @@ const Home = () => {
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1.2, delay: 1 }}
-                        className="text-lg sm:text-xl md:text-2xl backdrop-blur border-ciberpink font-medium border-2  rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-100"
+                        className="text-base sm:text-lg backdrop-blur border-ciberpink font-medium border-2  rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-ciberpinkdown hover:text-black hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ciberpink focus:ring-opacity-100"
                     >
                         Ver proyectos
                     </motion.a>
@@ -101,7 +101,7 @@ const Home = () => {
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 1.2, delay: 1.2 }}
-                        className="text-lg sm:text-xl md:text-2xl bg-ciberpink text-black font-bold border-2 border-ciberpink rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-pink-400 hover:shadow-[0_0_15px_#c169c0]"
+                        className="text-base sm:text-lg bg-ciberpink text-black font-bold border-2 border-ciberpink rounded-md px-4 py-2 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-pink-400 hover:shadow-[0_0_15px_#c169c0]"
                     >
                         Descargar CV
                     </motion.a>
