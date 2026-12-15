@@ -69,7 +69,7 @@ const experiences: ExperienceItem[] = [
 
 const Experience: React.FC = () => {
   return (
-    <section id="experience" className="relative py-24 px-6 flex flex-col items-center text-center bg-ciberbackdark overflow-hidden">
+    <section id="experience" className="relative py-24 px-6 flex flex-col items-center text-center overflow-hidden">
       <div className="absolute inset-0 bg-grid" aria-hidden />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.08),transparent_70%)]" aria-hidden />
 
@@ -88,7 +88,8 @@ const Experience: React.FC = () => {
 
       {/* Celular: una columna con la línea a la izquierda */}
       <div className="md:hidden relative w-full max-w-md z-10 pl-8">
-        <div className="absolute left-2 top-0 w-0.5 h-full bg-gradient-to-b from-ciberblue via-sky-400/60 to-indigo-500/0 shadow-[0_0_10px_#38bdf8]" />
+        {/* Ancla invisible: la línea general de la página pasa por acá */}
+        <div data-line-anchor className="absolute left-2 top-0 w-0.5 h-full" />
         <div className="flex flex-col space-y-8">
           {experiences.map((exp, index) => (
             <motion.div
@@ -114,7 +115,8 @@ const Experience: React.FC = () => {
 
       {/* Escritorio: línea de tiempo alternada */}
       <div className="hidden md:block relative w-full max-w-4xl z-10">
-        <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-ciberblue via-sky-400/60 to-indigo-500/0 shadow-[0_0_10px_#38bdf8]" />
+        {/* Ancla invisible: la línea general de la página pasa por acá */}
+        <div data-line-anchor className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full" />
         <div className="flex flex-col space-y-12">
           {experiences.map((exp, index) => {
             const isLeft = exp.side === "left";

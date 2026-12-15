@@ -161,3 +161,28 @@ section[id] {
     animation: none;
   }
 }
+
+/* ---------- Línea que recorre la página ---------- */
+.scroll-line-progress {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+.scroll-line-node {
+  fill: #060d1a;
+  stroke: rgba(56, 189, 248, 0.35);
+  stroke-width: 2;
+  transition: fill 0.4s ease, stroke 0.4s ease, filter 0.4s ease;
+}
+
+.scroll-line-node.is-lit {
+  fill: #38bdf8;
+  stroke: #e0f2fe;
+  filter: drop-shadow(0 0 8px #38bdf8);
+}
+
+.scroll-line-tip {
+  fill: #e0f2fe;
+  filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 16px #38bdf8);
+  transition: opacity 0.3s ease;
+}

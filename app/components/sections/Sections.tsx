@@ -1,4 +1,5 @@
 import Navbar from "../navbar/navbar";
+import ScrollLine from "../ScrollLine";
 import Home from "./Home";
 import About from "./About";
 import Experience from "./Experience";
@@ -10,12 +11,15 @@ const Sections = () => {
     return (
         <>
             <Navbar />
-            <Home />
-            <About />
-            <Experience />
-            <Projects />
-            <Skills />
-            <Contact />
+            <div className="relative bg-ciberbackdark">
+                <ScrollLine />
+                <Home />
+                <About />
+                <Experience />
+                <Projects />
+                <Skills />
+                <Contact />
+            </div>
         </>
     );
 };

@@ -8,7 +8,7 @@ const outlineBtn =
 
 const Home = () => {
     return (
-        <section id="home" className="relative flex flex-col justify-center min-h-screen overflow-hidden px-6 pt-20 pb-10 bg-ciberbackdark">
+        <section id="home" className="relative flex flex-col justify-center min-h-screen overflow-hidden px-6 pt-20 pb-10">
             {/* Fondo: luces, grilla en perspectiva y degradado */}
             <div className="absolute inset-0" aria-hidden>
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.18),transparent_60%)]" />
@@ -57,11 +57,20 @@ const Home = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, delay: 0.3 }}
-                        className="mt-6 text-slate-300 font-[Inter] text-base sm:text-lg max-w-xl"
+                        className="mt-6 text-slate-300 font-[Inter] text-lg sm:text-xl max-w-xl"
                     >
-                        Fullstack Developer especializado en React, Next.js, TypeScript, Node.js y Python. Creé y vendí un
-                        SaaS, y desarrollé e-commerce, plataformas de reservas y sistemas de gestión en producción.
+                        Convierto ideas en productos web que funcionan en producción.
                     </motion.p>
+                    <motion.a
+                        href="#about"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 1, delay: 0.5 }}
+                        className="group mt-3 inline-flex items-center gap-2 font-[Inter] text-ciberblue hover:text-sky-300 transition-colors"
+                    >
+                        Conocé más sobre mí
+                        <span className="inline-block transition-transform group-hover:translate-y-1">↓</span>
+                    </motion.a>
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}

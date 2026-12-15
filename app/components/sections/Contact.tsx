@@ -13,7 +13,7 @@ const links = [
 
 const Contact = () => {
     return (
-        <section id="contact" className="relative py-24 px-6 text-center bg-ciberbackdark border-t border-sky-400/20">
+        <section id="contact" className="relative py-24 px-6 text-center border-t border-sky-400/20">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
                 Contacto
             </h2>
@@ -29,9 +29,9 @@ const Contact = () => {
             </div>
 
             <p className="font-[Inter] text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10">
-                ¿Tenés un proyecto o una propuesta de trabajo? Escribime y lo charlamos.
+                Disponible para propuestas laborales y proyectos.
                 <br />
-                <span className="text-gray-400 text-sm">Río Cuarto, Argentina · Disponible para trabajo remoto</span>
+                <span className="text-gray-400 text-sm">Río Cuarto, Argentina · Trabajo remoto · Respuesta dentro de las 24 horas</span>
             </p>
 
             <div className="flex flex-wrap justify-center gap-4">
