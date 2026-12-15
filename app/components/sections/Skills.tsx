@@ -64,7 +64,7 @@ const categories: { name: string; items: [string, Level][] }[] = [
 
 const Skills = () => {
     return (
-        <section id="skills" className="relative py-24 px-6 text-center bg-ciberbackdark overflow-hidden">
+        <section id="skills" className="relative py-24 px-6 text-center overflow-hidden">
             <div className="absolute inset-0 bg-grid" aria-hidden />
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg relative">
                 Tecnologías

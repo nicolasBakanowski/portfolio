@@ -55,7 +55,7 @@ const projects = [
 
 const Projects = () => {
     return (
-        <section id="projects" className="relative py-24 px-6 text-center bg-ciberbackdark overflow-hidden">
+        <section id="projects" className="relative py-24 px-6 text-center overflow-hidden">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
                 Mis Proyectos
             </h2>
