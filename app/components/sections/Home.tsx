@@ -40,9 +40,13 @@ const Home = () => {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
-                        className="mb-6 font-[family-name:var(--font-geist-mono)] text-xs sm:text-sm text-slate-400"
+                        className="inline-flex items-center gap-2 mb-6 rounded-full border border-ciberblue/40 bg-sky-400/10 px-4 py-1.5 font-[Inter] text-sm text-sky-100"
                     >
-                        <span className="text-ciberblue">●</span> Disponible · Río Cuarto, AR · UTC−3
+                        <span className="relative flex h-2.5 w-2.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ciberblue opacity-75" />
+                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ciberblue" />
+                        </span>
+                        Abierto a nuevas oportunidades
                     </motion.div>
 
                     <motion.p
@@ -60,7 +64,7 @@ const Home = () => {
                         className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-[Orbitron] leading-tight text-white"
                     >
                         Construyo productos web{" "}
-                        <span className="text-ciberblue">
+                        <span className="bg-gradient-to-r from-sky-300 via-ciberblue to-indigo-400 bg-clip-text text-transparent">
                             de punta a punta
                         </span>
                     </motion.h1>

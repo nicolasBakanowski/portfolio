@@ -1,6 +1,5 @@
 "use client";
 
-import SectionHeader from "../SectionHeader";
 import { motion } from "framer-motion";
 
 type Level = "daily" | "projects" | "learning";
@@ -65,12 +64,24 @@ const categories: { name: string; items: [string, Level][] }[] = [
 
 const Skills = () => {
     return (
-        <section id="skills" className="relative py-24 px-6 overflow-hidden">
+        <section id="skills" className="relative py-24 px-6 text-center overflow-hidden">
             <div className="absolute inset-0 bg-grid" aria-hidden />
-            <SectionHeader number="05" title="Tecnologías" kicker="Con qué trabajo todos los días, y qué conozco." />
+            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg relative">
+                Tecnologías
+            </h2>
+
+            <div className="relative w-full flex justify-center my-10">
+                <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1 }}
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
+                />
+            </div>
 
             {/* Leyenda */}
-            <div className="relative max-w-5xl mx-auto flex flex-wrap gap-x-6 gap-y-2 mb-10 font-[Inter] text-sm text-gray-300">
+            <div className="relative flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 font-[Inter] text-sm text-gray-300">
                 {(Object.keys(levels) as Level[]).map((lvl) => (
                     <span key={lvl} className="flex items-center gap-2">
                         <span className={`w-3 h-3 rounded-full ${levels[lvl].dot}`} />
