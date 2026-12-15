@@ -98,7 +98,7 @@ const Skills = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: i * 0.1 }}
-                        className="bg-slate-950/60 backdrop-blur-md border border-sky-400/25 rounded-xl p-5 hover:border-ciberblue/60 transition-colors"
+                        className="bg-slate-950/85 border border-sky-400/25 rounded-xl p-5 hover:border-ciberblue/60 transition-colors"
                     >
                         <h3 className="font-[Orbitron] text-ciberblue text-lg mb-4">{cat.name}</h3>
                         <div className="flex flex-wrap gap-2">

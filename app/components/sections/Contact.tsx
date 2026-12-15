@@ -45,7 +45,7 @@ const Contact = () => {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: i * 0.1 }}
-                        className="flex items-center gap-3 text-lg border border-ciberblue/60 bg-sky-400/5 backdrop-blur font-medium rounded-lg px-5 py-3 text-white transition-all duration-300 hover:bg-ciberbluedown hover:shadow-[0_0_15px_#38bdf8]"
+                        className="flex items-center gap-3 text-lg border border-ciberblue/60 bg-sky-400/5 font-medium rounded-lg px-5 py-3 text-white transition-all duration-300 hover:bg-ciberbluedown hover:shadow-[0_0_15px_#38bdf8]"
                     >
                         <Icon className="w-5 h-5 text-ciberblue" />
                         {label}

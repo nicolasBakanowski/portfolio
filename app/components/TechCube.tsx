@@ -23,7 +23,7 @@ const TechCube = ({ size = 180 }: { size?: number }) => {
             <div className="cube" style={{ width: size, height: size }}>
                 {faces.map(({ label, Icon, transform }) => (
                     <div key={label} className="cube-face" style={{ transform: transform(half) }}>
-                        <Icon className="text-ciberblue drop-shadow-[0_0_8px_#38bdf8]" style={{ width: size * 0.3, height: size * 0.3 }} />
+                        <Icon className="text-ciberblue" style={{ width: size * 0.3, height: size * 0.3 }} />
                         <span className="font-[Orbitron] text-white text-xs tracking-widest uppercase">{label}</span>
                     </div>
                 ))}

@@ -47,34 +47,53 @@ section[id] {
 }
 
 /* ---------- Grilla 3D en perspectiva (inicio) ---------- */
+/* Se anima con transform (no con background-position) para que la mueva la GPU sin redibujar. */
 .grid-floor {
   position: absolute;
-  left: -50%;
-  right: -50%;
+  left: -30%;
+  right: -30%;
   bottom: 0;
   height: 55%;
   perspective: 420px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to top, black 35%, transparent 100%);
-  mask-image: linear-gradient(to top, black 35%, transparent 100%);
+  contain: strict;
 }
 
-.grid-floor::before {
+/* Desvanecido hacia arriba con una capa de color encima (más barato que mask-image) */
+.grid-floor::after {
   content: "";
   position: absolute;
-  inset: -100% 0 0 0;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 13, 26, 0) 40%, #060d1a 100%);
+  pointer-events: none;
+}
+
+.grid-floor-plane {
+  position: absolute;
+  inset: -60% 0 0 0;
   transform: rotateX(62deg);
   transform-origin: bottom;
+  overflow: hidden;
+}
+
+.grid-floor-plane::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -56px;
+  bottom: 0;
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.45) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.45) 1px, transparent 1px);
+    linear-gradient(rgba(56, 189, 248, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.6) 1px, transparent 1px);
   background-size: 56px 56px;
+  will-change: transform;
   animation: grid-move 2.4s linear infinite;
 }
 
 @keyframes grid-move {
-  from { background-position: 0 0; }
-  to { background-position: 0 56px; }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 56px, 0); }
 }
 
 /* ---------- Cubo 3D ---------- */
@@ -85,6 +104,7 @@ section[id] {
 .cube {
   position: relative;
   transform-style: preserve-3d;
+  will-change: transform;
   animation: cube-spin 18s linear infinite;
 }
 
@@ -97,11 +117,8 @@ section[id] {
   justify-content: center;
   gap: 0.5rem;
   border: 1px solid rgba(56, 189, 248, 0.55);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.08));
-  box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.18), 0 0 18px rgba(56, 189, 248, 0.15);
-  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.75));
   border-radius: 14px;
-  backface-visibility: visible;
 }
 
 @keyframes cube-spin {
@@ -113,7 +130,7 @@ section[id] {
   position: absolute;
   border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: 9999px;
-  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .orbit-a { animation: orbit-a 14s linear infinite; }
@@ -136,53 +153,39 @@ section[id] {
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background: #38bdf8;
-  box-shadow: 0 0 12px #38bdf8;
+  background: radial-gradient(circle, #e0f2fe 0%, #38bdf8 45%, rgba(56, 189, 248, 0) 75%);
+  transform: scale(1.6);
 }
 
-/* ---------- Luces flotantes ---------- */
-@keyframes float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -24px, 0); }
+/* Pausa las animaciones del inicio cuando no se ven en pantalla */
+.is-paused .grid-floor-plane::before,
+.is-paused .cube,
+.is-paused .orbit-a,
+.is-paused .orbit-b {
+  animation-play-state: paused;
 }
-
-.animate-float { animation: float 9s ease-in-out infinite; }
-.animate-float-slow { animation: float 14s ease-in-out infinite; }
 
 /* Menos movimiento para quien lo prefiera */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grid-floor::before,
+  .grid-floor-plane::before,
   .cube,
   .orbit-a,
-  .orbit-b,
-  .animate-float,
-  .animate-float-slow {
+  .orbit-b {
     animation: none;
   }
 }
 
 /* ---------- Línea que recorre la página ---------- */
-.scroll-line-progress {
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
-  transition: stroke-dashoffset 0.15s linear;
-}
-
+/* Sin filtros ni transiciones: el brillo se logra con un trazo ancho y translúcido debajo. */
 .scroll-line-node {
   fill: #060d1a;
   stroke: rgba(56, 189, 248, 0.35);
   stroke-width: 2;
-  transition: fill 0.4s ease, stroke 0.4s ease, filter 0.4s ease;
+  transition: fill 0.3s ease, stroke 0.3s ease;
 }
 
 .scroll-line-node.is-lit {
   fill: #38bdf8;
   stroke: #e0f2fe;
-  filter: drop-shadow(0 0 8px #38bdf8);
-}
-
-.scroll-line-tip {
-  fill: #e0f2fe;
-  filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 16px #38bdf8);
-  transition: opacity 0.3s ease;
 }
