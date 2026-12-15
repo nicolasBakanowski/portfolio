@@ -4,8 +4,8 @@ import SectionHeader from "../SectionHeader";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-// Cuando esté la foto, guardarla en /public y poner la ruta acá (por ejemplo "/nicolas.jpg").
-const PHOTO: string | null = null;
+// Foto de perfil (en /public). Si se pone en null, se muestra el monograma "NB".
+const PHOTO: string | null = "/nicolas.jpg";
 
 const facts = [
     { label: "Base", value: "Río Cuarto, Argentina · UTC−3" },
@@ -32,7 +32,10 @@ const About = () => {
                     <div className="absolute -inset-3 rounded-2xl border border-ciberblue/30 translate-x-3 translate-y-3" aria-hidden />
                     <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-sky-400/40 bg-slate-900">
                         {PHOTO ? (
-                            <Image src={PHOTO} alt="Nicolas Bakanowski" fill sizes="256px" className="object-cover" />
+                            <>
+                                <Image src={PHOTO} alt="Foto de Nicolas Bakanowski" fill sizes="256px" className="object-cover" priority={false} />
+                                <div className="absolute inset-0 bg-gradient-to-t from-ciberbackdark/70 via-transparent to-transparent" aria-hidden />
+                            </>
                         ) : (
                             <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(56,189,248,0.25),transparent_60%)]">
                                 <span className="font-[Orbitron] text-6xl text-white">
