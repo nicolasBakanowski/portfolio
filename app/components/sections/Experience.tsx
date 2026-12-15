@@ -18,8 +18,35 @@ interface ExperienceItem {
 const experiences: ExperienceItem[] = [
   {
     role: "Desarrollador FullStack",
-    company: "TopTIve",
-    achievements: ["Experiencia en Next.js, React y React Native"],
+    company: "Productos propios y freelance",
+    achievements: [
+      "Creé y vendí AyreFren, un SaaS de gestión para talleres.",
+      "Desarrollo Lubrix, un SaaS de gestión para lubricentros.",
+      "E-commerce, ticketing y sitios web para clientes.",
+    ],
+    startDate: "03/2023",
+    endDate: "",
+    side: "left",
+  },
+  {
+    role: "Desarrollador Frontend",
+    company: "DivergTech LLC · DOZZZE",
+    achievements: [
+      "Flujo completo de reservas de viaje con Next.js y React 19.",
+      "Mapa interactivo con filtros geográficos en tiempo real.",
+      "PWA, internacionalización EN/ES y tests con Vitest.",
+    ],
+    startDate: "07/2025",
+    endDate: "03/2026",
+    side: "right",
+  },
+  {
+    role: "Desarrollador FullStack",
+    company: "TopTive",
+    achievements: [
+      "E-commerce con React, Node.js y MongoDB.",
+      "App móvil para real estate con React Native.",
+    ],
     startDate: "03/2022",
     endDate: "02/2023",
     side: "left",
@@ -35,7 +62,7 @@ const experiences: ExperienceItem[] = [
   {
     role: "Desarrollador FullStack",
     company: "ItecLabs",
-    achievements: ["Manejo de Python, JavaScript, HTML y CSS."],
+    achievements: ["Sistemas de gestión con Python, Flask y MySQL."],
     startDate: "11/2020",
     endDate: "12/2021",
     side: "left",

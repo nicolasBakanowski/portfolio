@@ -49,6 +49,14 @@ const Home = () => {
             <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-6">
                 {/* Sección de texto a la izquierda */}
                 <div className="text-left w-full max-w-2xl px-4">
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 1 }}
+                        className="mb-4 font-[Orbitron] text-ciberpink text-sm sm:text-base tracking-widest uppercase"
+                    >
+                        Nicolas Bakanowski · Fullstack Developer
+                    </motion.p>
                     <motion.h1
                         initial={{ opacity: 0, y: -50 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -63,7 +71,7 @@ const Home = () => {
                         transition={{ duration: 1.5, delay: 0.5 }}
                         className="mt-6 neon-text-white font-[Inter] text-base sm:text-lg md:text-xl max-w-2xl mx-auto"
                     >
-                        Innovación constante para crear experiencias digitales únicas.
+                        Construyo productos web y SaaS de punta a punta con React, Next.js, Node.js y Python.
                     </motion.p>
                 </div>
 
