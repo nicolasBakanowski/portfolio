@@ -2,26 +2,39 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageContext";
+import type { Lang } from "../../i18n/translations";
 
-const sections = [
-    { id: "home", label: "Inicio" },
-    { id: "about", label: "Sobre mí" },
-    { id: "experience", label: "Experiencia" },
-    { id: "projects", label: "Proyectos" },
-    { id: "skills", label: "Tecnologías" },
-    { id: "contact", label: "Contacto" },
-];
+const sectionIds = ["home", "about", "experience", "projects", "skills", "contact"] as const;
+
+/** Selector ES / EN */
+const LangSwitch = ({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) => (
+    <div className="flex items-center rounded-md border border-ciberblue/50 overflow-hidden font-[Inter] text-xs font-semibold" role="group" aria-label="Idioma / Language">
+        {(["es", "en"] as Lang[]).map((l) => (
+            <button
+                key={l}
+                onClick={() => setLang(l)}
+                aria-pressed={lang === l}
+                className={`px-2.5 py-1 transition ${lang === l ? "bg-ciberblue text-slate-950" : "text-gray-300 hover:text-white"}`}
+            >
+                {l.toUpperCase()}
+            </button>
+        ))}
+    </div>
+);
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [active, setActive] = useState("home");
     const [scrolled, setScrolled] = useState(false);
+    const { t, lang, setLang } = useLanguage();
+    const sections = sectionIds.map((id) => ({ id, label: t.nav[id] }));
 
     useEffect(() => {
         const handleScroll = () => {
             const pos = window.scrollY + 120;
             setScrolled(window.scrollY > 40);
-            for (const { id } of sections) {
+            for (const id of sectionIds) {
                 const el = document.getElementById(id);
                 if (el && pos >= el.offsetTop && pos < el.offsetTop + el.offsetHeight) {
                     setActive(id);
@@ -65,23 +78,29 @@ const Navbar = () => {
                     ))}
                     <li>
                         <a
-                            href="/Nicolas-Bakanowski-CV.pdf"
+                            href={t.cv.href}
                             download
                             className="font-[Inter] text-sm font-semibold bg-ciberblue text-slate-950 rounded px-3 py-1.5 hover:bg-sky-300 transition"
                         >
-                            CV
+                            {t.cv.short}
                         </a>
+                    </li>
+                    <li>
+                        <LangSwitch lang={lang} setLang={setLang} />
                     </li>
                 </ul>
 
-                {/* Botón celular */}
-                <button
-                    className="md:hidden text-white hover:text-ciberblue transition"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-                >
-                    {isOpen ? <X size={26} /> : <Menu size={26} />}
-                </button>
+                {/* Celular: idioma + botón de menú */}
+                <div className="md:hidden flex items-center gap-4">
+                    <LangSwitch lang={lang} setLang={setLang} />
+                    <button
+                        className="text-white hover:text-ciberblue transition"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+                    >
+                        {isOpen ? <X size={26} /> : <Menu size={26} />}
+                    </button>
+                </div>
             </div>
 
             {/* Menú celular */}
@@ -96,11 +115,11 @@ const Navbar = () => {
                     ))}
                     <li>
                         <a
-                            href="/Nicolas-Bakanowski-CV.pdf"
+                            href={t.cv.href}
                             download
                             className="font-[Inter] text-sm font-semibold bg-ciberblue text-slate-950 rounded px-4 py-2"
                         >
-                            Descargar CV
+                            {t.cv.download}
                         </a>
                     </li>
                 </ul>

@@ -1,9 +1,12 @@
 import Sections from "@/app/components/sections/Sections";
+import { LanguageProvider } from "@/app/i18n/LanguageContext";
 
 export default function Home() {
   return (
-    <main>
-      <Sections />
-    </main>
+    <LanguageProvider>
+      <main>
+        <Sections />
+      </main>
+    </LanguageProvider>
   );
 }

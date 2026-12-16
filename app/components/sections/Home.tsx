@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "../../i18n/LanguageContext";
 import { motion } from "framer-motion";
 import TechCube from "../TechCube";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +9,7 @@ const outlineBtn =
     "text-base sm:text-lg font-medium border border-ciberblue/70 bg-sky-400/5 rounded-lg px-5 py-2.5 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-sky-400/15 hover:border-ciberblue hover:shadow-[0_0_20px_#38bdf860] focus:outline-none focus:ring-2 focus:ring-ciberblue";
 
 const Home = () => {
+    const { t } = useLanguage();
     const ref = useRef<HTMLElement>(null);
     const [visible, setVisible] = useState(true);
 
@@ -46,7 +48,7 @@ const Home = () => {
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ciberblue opacity-75" />
                             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ciberblue" />
                         </span>
-                        Abierto a nuevas oportunidades
+                        {t.home.status}
                     </motion.div>
 
                     <motion.p
@@ -63,9 +65,9 @@ const Home = () => {
                         transition={{ duration: 0.9 }}
                         className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-[Orbitron] leading-tight text-white"
                     >
-                        Construyo productos web{" "}
+                        {t.home.titleStart}{" "}
                         <span className="bg-gradient-to-r from-sky-300 via-ciberblue to-indigo-400 bg-clip-text text-transparent">
-                            de punta a punta
+                            {t.home.titleHighlight}
                         </span>
                     </motion.h1>
                     <motion.p
@@ -74,7 +76,7 @@ const Home = () => {
                         transition={{ duration: 1, delay: 0.3 }}
                         className="mt-6 text-slate-300 font-[Inter] text-lg sm:text-xl max-w-xl"
                     >
-                        Transformo tu idea en una solución digital a medida.
+                        {t.home.subtitle}
                     </motion.p>
                     <motion.a
                         href="#about"
@@ -83,7 +85,7 @@ const Home = () => {
                         transition={{ duration: 1, delay: 0.5 }}
                         className="group mt-3 inline-flex items-center gap-2 font-[Inter] text-ciberblue hover:text-sky-300 transition-colors"
                     >
-                        Conocé más sobre mí
+                        {t.home.moreAboutMe}
                         <span className="inline-block transition-transform group-hover:translate-y-1">↓</span>
                     </motion.a>
 
@@ -94,17 +96,17 @@ const Home = () => {
                         className="flex flex-col sm:flex-row gap-4 pt-10 w-full sm:w-auto"
                     >
                         <a
-                            href="/Nicolas-Bakanowski-CV.pdf"
+                            href={t.cv.href}
                             download
                             className="text-base sm:text-lg font-semibold bg-ciberblue text-slate-950 rounded-lg px-5 py-2.5 text-center whitespace-nowrap transition-all duration-300 hover:bg-sky-300 shadow-[0_0_20px_#38bdf860] hover:shadow-[0_0_30px_#38bdf8]"
                         >
-                            Descargar CV
+                            {t.cv.download}
                         </a>
                         <a href="#projects" className={outlineBtn}>
-                            Ver proyectos
+                            {t.home.seeProjects}
                         </a>
                         <a href="#contact" className={outlineBtn}>
-                            Contáctame
+                            {t.home.contactMe}
                         </a>
                     </motion.div>
                 </div>
