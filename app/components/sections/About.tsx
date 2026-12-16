@@ -42,7 +42,7 @@ const About = () => {
                         bases de datos, la autenticación y el deploy.
                     </p>
                     <p>
-                        Trabajé en plataformas de reservas de viaje, e-commerce, venta de entradas y sistemas de gestión.
+                        Trabajé en plataformas de reserva de alojamiento, e-commerce, venta de entradas y sistemas de gestión.
                         Creé y vendí <span className="text-white font-semibold">AyreFren</span>, un SaaS para talleres, y hoy
                         desarrollo <span className="text-white font-semibold">Lubrix</span>, un software de gestión para
                         lubricentros.

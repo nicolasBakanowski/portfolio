@@ -30,7 +30,7 @@ const experiences: ExperienceItem[] = [
     role: "Desarrollador Frontend",
     company: "DivergTech LLC · DOZZZE",
     achievements: [
-      "Flujo completo de reservas de viaje con Next.js y React 19.",
+      "Flujo completo de reserva de habitaciones con Next.js y React 19.",
       "Mapa interactivo con filtros geográficos en tiempo real.",
       "PWA, internacionalización EN/ES y tests con Vitest.",
     ],
