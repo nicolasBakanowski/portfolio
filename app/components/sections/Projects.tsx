@@ -14,7 +14,7 @@ const projects = [
     },
     {
         title: "DOZZZE",
-        description: "Plataforma de reservas de viaje para DivergTech LLC.",
+        description: "Plataforma española de reserva de habitaciones, para DivergTech LLC.",
         details:
             "Flujo completo de reservas: búsqueda, filtrado, selección de habitaciones y borradores. Mapa interactivo con agrupación de marcadores y filtros por radio geográfico, más de 49 componentes reutilizables, autenticación con OAuth, internacionalización EN/ES, PWA mobile-first y tests de la lógica de precios con Vitest.",
         tags: ["Next.js", "React 19", "TanStack Query", "Tailwind", "Leaflet", "Vitest"],
