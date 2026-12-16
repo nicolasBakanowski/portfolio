@@ -1,21 +1,23 @@
 "use client";
 
+import { useLanguage } from "../../i18n/LanguageContext";
 import { motion } from "framer-motion";
 import { FaEnvelope, FaFileDownload, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 
-const links = [
+const baseLinks = [
     { label: "Email", href: "mailto:nicolasbakanowski@gmail.com", icon: FaEnvelope },
     { label: "LinkedIn", href: "https://linkedin.com/in/nicolasbakanowski", icon: FaLinkedin },
     { label: "GitHub", href: "https://github.com/nicolasBakanowski", icon: FaGithub },
     { label: "WhatsApp", href: "https://wa.me/543584379276", icon: FaWhatsapp },
-    { label: "Descargar CV", href: "/Nicolas-Bakanowski-CV.pdf", icon: FaFileDownload },
 ];
 
 const Contact = () => {
+    const { t } = useLanguage();
+    const links = [...baseLinks, { label: t.cv.download, href: t.cv.href, icon: FaFileDownload }];
     return (
         <section id="contact" className="relative py-24 px-6 text-center border-t border-sky-400/20">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
-                Contacto
+                {t.contact.title}
             </h2>
 
             <div className="w-full flex justify-center my-10">
@@ -29,9 +31,9 @@ const Contact = () => {
             </div>
 
             <p className="font-[Inter] text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10">
-                Disponible para propuestas laborales y proyectos.
+                {t.contact.lead}
                 <br />
-                <span className="text-gray-400 text-sm">Río Cuarto, Argentina · Trabajo remoto · Respuesta dentro de las 24 horas</span>
+                <span className="text-gray-400 text-sm">{t.contact.details}</span>
             </p>
 
             <div className="flex flex-wrap justify-center gap-4">

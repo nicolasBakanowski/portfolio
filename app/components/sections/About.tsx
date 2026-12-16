@@ -1,20 +1,28 @@
 "use client";
 
+import { useLanguage } from "../../i18n/LanguageContext";
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaMapMarkerAlt, FaRocket, FaLayerGroup } from "react-icons/fa";
 
-const facts = [
-    { icon: FaRocket, title: "Desde 2020", text: "desarrollando software de forma profesional" },
-    { icon: FaLayerGroup, title: "Frontend + Backend", text: "de la idea al deploy en producción" },
-    { icon: FaGraduationCap, title: "Técnico Superior", text: "en Desarrollo de Software · ITEC Río Cuarto" },
-    { icon: FaMapMarkerAlt, title: "Río Cuarto, Argentina", text: "disponible para trabajo remoto" },
-];
+const icons = [FaRocket, FaLayerGroup, FaGraduationCap, FaMapMarkerAlt];
+
+/** Resalta en el texto los nombres propios y el stack, igual en ambos idiomas. */
+const highlight = (text: string) => {
+    const parts = text.split(/(Fullstack Developer|React, Next\.js, TypeScript, Node\.js (?:y|and) Python|AyreFren|Lubrix)/g);
+    return parts.map((part, i) => {
+        if (/^React, Next/.test(part)) return <span key={i} className="text-ciberblue">{part}</span>;
+        if (/^(Fullstack Developer|AyreFren|Lubrix)$/.test(part)) return <span key={i} className="text-white font-semibold">{part}</span>;
+        return part;
+    });
+};
 
 const About = () => {
+    const { t } = useLanguage();
+    const facts = t.about.facts.map((f, i) => ({ ...f, icon: icons[i] }));
     return (
         <section id="about" className="relative py-24 px-6 text-center overflow-hidden">
             <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
-                Sobre mí
+                {t.about.title}
             </h2>
 
             <div className="w-full flex justify-center my-10">
@@ -35,19 +43,9 @@ const About = () => {
                     transition={{ duration: 0.6 }}
                     className="lg:col-span-3 font-[Inter] text-gray-300 text-base md:text-lg leading-relaxed space-y-4"
                 >
-                    <p>
-                        Soy <span className="text-white font-semibold">Fullstack Developer</span> y me especializo en{" "}
-                        <span className="text-ciberblue">React, Next.js, TypeScript, Node.js y Python</span>. Me gusta
-                        construir productos completos: desde la interfaz y la experiencia de usuario hasta las APIs, las
-                        bases de datos, la autenticación y el deploy.
-                    </p>
-                    <p>
-                        Trabajé en plataformas de reserva de alojamiento, e-commerce, venta de entradas y sistemas de gestión.
-                        Creé y vendí <span className="text-white font-semibold">AyreFren</span>, un SaaS para talleres, y hoy
-                        desarrollo <span className="text-white font-semibold">Lubrix</span>, un software de gestión para
-                        lubricentros.
-                    </p>
-                    <p>Me enfoco en entregar soluciones mantenibles, que funcionen bien en producción y resuelvan necesidades reales del negocio.</p>
+                    {t.about.paragraphs.map((p, i) => (
+                        <p key={i}>{highlight(p)}</p>
+                    ))}
                 </motion.div>
 
                 <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">

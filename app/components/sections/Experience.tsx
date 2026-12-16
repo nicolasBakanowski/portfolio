@@ -1,80 +1,20 @@
 "use client";
 
+import { useLanguage } from "../../i18n/LanguageContext";
 import { motion } from "framer-motion";
 import ExperienceCard from "../ExperienceCard";
 import CompanyCard from "../CompanyCard";
 
-interface ExperienceItem {
-  role: string;
-  company: string;
-  achievements: string[];
-  startDate: string;
-  endDate: string;
-  side: "left" | "right";
-}
-
-const experiences: ExperienceItem[] = [
-  {
-    role: "Desarrollador FullStack",
-    company: "Productos propios y freelance",
-    achievements: [
-      "Creé y vendí AyreFren, un SaaS de gestión para talleres.",
-      "Desarrollo Lubrix, un SaaS de gestión para lubricentros.",
-      "E-commerce, ticketing y sitios web para clientes.",
-    ],
-    startDate: "03/2023",
-    endDate: "",
-    side: "left",
-  },
-  {
-    role: "Desarrollador Frontend",
-    company: "DivergTech LLC · DOZZZE",
-    achievements: [
-      "Flujo completo de reserva de habitaciones con Next.js y React 19.",
-      "Mapa interactivo con filtros geográficos en tiempo real.",
-      "PWA, internacionalización EN/ES y tests con Vitest.",
-    ],
-    startDate: "07/2025",
-    endDate: "03/2026",
-    side: "right",
-  },
-  {
-    role: "Desarrollador FullStack",
-    company: "TopTive",
-    achievements: [
-      "E-commerce con React, Node.js y MongoDB.",
-      "App móvil para real estate con React Native.",
-    ],
-    startDate: "03/2022",
-    endDate: "02/2023",
-    side: "left",
-  },
-  {
-    role: "Desarrollador Backend",
-    company: "Alkemy",
-    achievements: ["Creación de APIs con Node.js, MySQL y Express."],
-    startDate: "12/2021",
-    endDate: "01/2022",
-    side: "right",
-  },
-  {
-    role: "Desarrollador FullStack",
-    company: "ItecLabs",
-    achievements: ["Sistemas de gestión con Python, Flask y MySQL."],
-    startDate: "11/2020",
-    endDate: "12/2021",
-    side: "left",
-  },
-];
-
 const Experience: React.FC = () => {
+  const { t } = useLanguage();
+  const experiences = t.experience.items;
   return (
     <section id="experience" className="relative py-24 px-6 flex flex-col items-center text-center overflow-hidden">
       <div className="absolute inset-0 bg-grid" aria-hidden />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.08),transparent_70%)]" aria-hidden />
 
       <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white mb-2 relative z-10 drop-shadow-lg">
-        Mi Experiencia
+        {t.experience.title}
       </h2>
 
       <div className="w-full  flex justify-center my-10 relative z-10">
@@ -107,6 +47,7 @@ const Experience: React.FC = () => {
                 achievements={exp.achievements}
                 startDate={exp.startDate}
                 endDate={exp.endDate}
+                presentLabel={t.experience.present}
               />
             </motion.div>
           ))}
@@ -136,9 +77,10 @@ const Experience: React.FC = () => {
                       achievements={exp.achievements}
                       startDate={exp.startDate}
                       endDate={exp.endDate}
+                presentLabel={t.experience.present}
                     />
                   ) : (
-                    <CompanyCard company={exp.company} />
+                    <CompanyCard company={exp.company} fallback={t.experience.ownProducts} />
                   )}
                 </div>
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-ciberblue rounded-full border-4 border-ciberbackdark shadow-[0_0_14px_#38bdf8]" />
@@ -150,9 +92,10 @@ const Experience: React.FC = () => {
                       achievements={exp.achievements}
                       startDate={exp.startDate}
                       endDate={exp.endDate}
+                presentLabel={t.experience.present}
                     />
                   ) : (
-                    <CompanyCard company={exp.company} />
+                    <CompanyCard company={exp.company} fallback={t.experience.ownProducts} />
                   )}
                 </div>
               </motion.div>

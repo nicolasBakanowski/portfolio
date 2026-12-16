@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 import { motion } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import Image from "next/image";
@@ -15,6 +16,7 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, tags, link, badge, image }) => {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -43,7 +45,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                                 </span>
                             ))}
                         </div>
-                        <p className="mt-4 text-xs font-[Inter] text-ciberblue">Ver detalles →</p>
+                        <p className="mt-4 text-xs font-[Inter] text-ciberblue">{t.projects.seeDetails}</p>
                     </div>
                 </TiltCard>
             </div>
@@ -64,7 +66,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                         onClick={(e) => e.stopPropagation()}
                     >
                         {image && (
-                            <Image src={image} alt={`Captura de ${title}`} width={800} height={450} className="rounded-md mb-5 border border-ciberblue/40" />
+                            <Image src={image} alt={`${t.projects.screenshotOf} ${title}`} width={800} height={450} className="rounded-md mb-5 border border-ciberblue/40" />
                         )}
                         <h3 className="text-2xl font-bold font-[Orbitron] neon-text-white mb-4">{title}</h3>
                         <p className="text-gray-300 text-base font-[Inter] mb-5">{details}</p>
@@ -83,14 +85,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                                     rel="noopener noreferrer"
                                     className="px-6 py-2 border border-ciberblue text-white font-bold rounded-lg flex items-center gap-2 hover:bg-ciberbluedown"
                                 >
-                                    Ver sitio <FaExternalLinkAlt className="w-3 h-3" />
+                                    {t.projects.seeSite} <FaExternalLinkAlt className="w-3 h-3" />
                                 </a>
                             )}
                             <button
                                 className="px-6 py-2 bg-ciberblue text-slate-950 font-bold rounded-lg hover:bg-sky-300"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Cerrar
+                                {t.projects.close}
                             </button>
                         </div>
                     </motion.div>

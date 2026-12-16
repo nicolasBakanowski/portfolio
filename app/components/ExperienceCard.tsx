@@ -9,6 +9,7 @@ interface ExperienceCardProps {
     achievements: string[];
     startDate: string;
     endDate?: string;
+    presentLabel: string;
 }
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({
@@ -17,6 +18,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
     achievements,
     startDate,
     endDate,
+    presentLabel,
 }) => {
     return (
         <motion.div
@@ -37,7 +39,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
             {/* Fechas */}
             <p className="mt-3 text-gray-300 font-[Inter] text-sm md:text-base flex items-center gap-3 sm:gap-4">
                 <FaCalendarAlt className="w-5 h-5 sm:w-6 sm:h-6 text-ciberblue flex-shrink-0" />
-                <span className="ml-1">{startDate} - {endDate || "Presente"}</span>
+                <span className="ml-1">{startDate} - {endDate || presentLabel}</span>
             </p>
 
             {/* Logros */}
