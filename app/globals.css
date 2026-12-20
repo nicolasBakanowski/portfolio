@@ -1,191 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --background: #060d1a;
-  --foreground: #e6edf5;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/*
+ * Sistema visual: grafito mate, tinta cálida y un solo acento naranja señal.
+ * Sin degradados, sin brillos, sin vidrio esmerilado. El carácter lo da la
+ * tipografía (Archivo, con ancho variable) y el movimiento ligado al scroll.
+ */
 @theme {
-  --color-ciberblue: #38bdf8;
-  --color-ciberbluedown: #0c4a6e;
-  --color-ciberbackdark: #060d1a;
+  --color-bg: #141413;
+  --color-surface: #1c1c1a;
+  --color-raised: #242421;
+  --color-line: #33322e;
+  --color-ink: #ececea;
+  --color-mute: #9a9994;
+  --color-dim: #686763;
+  --color-accent: #e5642f;
+  --color-accent-ink: #1a0d06;
+
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-body: var(--font-archivo), Arial, Helvetica, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
 }
 
 section[id] {
   scroll-margin-top: 64px;
 }
 
-/* Títulos con brillo celeste suave */
-.neon-text-white {
-  color: #ffffff;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.45), 0 0 32px rgba(56, 189, 248, 0.2);
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
-/* Fondo con grilla sutil para las secciones */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-/* ---------- Grilla 3D en perspectiva (inicio) ---------- */
-/* Se anima con transform (no con background-position) para que la mueva la GPU sin redibujar. */
-.grid-floor {
-  position: absolute;
-  left: -30%;
-  right: -30%;
-  bottom: 0;
-  height: 55%;
-  perspective: 420px;
-  overflow: hidden;
-  contain: strict;
+/* Títulos anchos: Archivo con el eje de ancho al máximo. */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
 }
 
-/* Desvanecido hacia arriba con una capa de color encima (más barato que mask-image) */
-.grid-floor::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(6, 13, 26, 0) 40%, #060d1a 100%);
-  pointer-events: none;
+/* Texto contorneado para las capas de fondo del parallax. */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line);
 }
 
-.grid-floor-plane {
-  position: absolute;
-  inset: -60% 0 0 0;
-  transform: rotateX(62deg);
-  transform-origin: bottom;
-  overflow: hidden;
+/* Enlace de texto con subrayado que crece desde la izquierda. */
+.text-link {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease, color 0.2s ease;
 }
 
-.grid-floor-plane::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -56px;
-  bottom: 0;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.6) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.6) 1px, transparent 1px);
-  background-size: 56px 56px;
-  will-change: transform;
-  animation: grid-move 2.4s linear infinite;
+.text-link:hover,
+.text-link:focus-visible {
+  background-size: 100% 2px;
+  color: var(--color-ink);
 }
 
-@keyframes grid-move {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, 56px, 0); }
-}
-
-/* ---------- Cubo 3D ---------- */
-.cube-scene {
-  perspective: 900px;
-}
-
-.cube {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-  animation: cube-spin 18s linear infinite;
-}
-
-.cube-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.75));
-  border-radius: 14px;
-}
-
-@keyframes cube-spin {
-  from { transform: rotateX(-18deg) rotateY(0deg); }
-  to { transform: rotateX(-18deg) rotateY(360deg); }
-}
-
-.orbit {
-  position: absolute;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 9999px;
-  will-change: transform;
-}
-
-.orbit-a { animation: orbit-a 14s linear infinite; }
-.orbit-b { animation: orbit-b 20s linear infinite; }
-
-@keyframes orbit-a {
-  from { transform: rotateX(72deg) rotateZ(0deg); }
-  to { transform: rotateX(72deg) rotateZ(360deg); }
-}
-
-@keyframes orbit-b {
-  from { transform: rotateY(68deg) rotateZ(0deg); }
-  to { transform: rotateY(68deg) rotateZ(-360deg); }
-}
-
-.orbit-dot {
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #e0f2fe 0%, #38bdf8 45%, rgba(56, 189, 248, 0) 75%);
-  transform: scale(1.6);
-}
-
-/* Pausa las animaciones del inicio cuando no se ven en pantalla */
-.is-paused .grid-floor-plane::before,
-.is-paused .cube,
-.is-paused .orbit-a,
-.is-paused .orbit-b {
-  animation-play-state: paused;
-}
-
-/* Menos movimiento para quien lo prefiera */
+/* Menos movimiento para quien lo prefiera. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .grid-floor-plane::before,
-  .cube,
-  .orbit-a,
-  .orbit-b {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* ---------- Línea que recorre la página ---------- */
-/* Sin filtros ni transiciones: el brillo se logra con un trazo ancho y translúcido debajo. */
-.scroll-line-node {
-  fill: #060d1a;
-  stroke: rgba(56, 189, 248, 0.35);
-  stroke-width: 2;
-  transition: fill 0.3s ease, stroke 0.3s ease;
-}
-
-.scroll-line-node.is-lit {
-  fill: #38bdf8;
-  stroke: #e0f2fe;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

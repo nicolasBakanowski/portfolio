@@ -22,7 +22,6 @@ const ICONS: Record<Feature["icon"], LucideIcon> = {
     wallet: Wallet,
     network: Network,
 };
-const TINTS = ["#0ea5e9", "#6366f1", "#22d3ee", "#f59e0b", "#38bdf8"];
 
 /** Acordeón de imágenes: el panel elegido se abre y los demás se angostan. */
 const FeatureAccordion = ({ title, items }: { title: string; items: Feature[] }) => {
@@ -31,7 +30,7 @@ const FeatureAccordion = ({ title, items }: { title: string; items: Feature[] })
 
     return (
         <div>
-            <h4 className="text-center text-lg font-bold font-[Orbitron] text-white">{title}</h4>
+            <h4 className="text-center text-lg font-bold display text-ink">{title}</h4>
             <div className="mt-5 flex h-[26rem] flex-col gap-2 md:h-64 md:flex-row">
                 {items.map((f, i) => {
                     const Icon = ICONS[f.icon];
@@ -44,23 +43,14 @@ const FeatureAccordion = ({ title, items }: { title: string; items: Feature[] })
                             onClick={() => setOpen(i)}
                             onMouseEnter={() => setOpen(i)}
                             aria-expanded={on}
-                            className="relative min-h-12 overflow-hidden rounded-xl border border-sky-400/20 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-ciberblue"
-                            style={{
-                                flexGrow: on ? 5 : 1,
-                                flexBasis: 0,
-                                background: `linear-gradient(150deg, ${TINTS[i % TINTS.length]}55, #0f172a 70%)`,
-                            }}
+                            className={`relative min-h-12 overflow-hidden border text-left transition-colors ${on ? "border-accent bg-accent text-accent-ink" : "border-line bg-raised text-ink"}`}
+                            style={{ flexGrow: on ? 5 : 1, flexBasis: 0 }}
                             transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
                         >
-                            <Icon
-                                className="absolute right-3 top-3 h-20 w-20 opacity-15 md:h-28 md:w-28"
-                                style={{ color: TINTS[i % TINTS.length] }}
-                                aria-hidden="true"
-                            />
                             <div className="relative flex h-full flex-col justify-end p-3 md:p-4">
                                 <div className="flex items-center gap-2">
-                                    <Icon className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
-                                    <span className={`font-bold text-white ${on ? "" : "md:hidden"}`}>{f.title}</span>
+                                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                                    <span className={`font-bold ${on ? "" : "md:hidden"}`}>{f.title}</span>
                                 </div>
                                 <AnimatePresence>
                                     {on && (
@@ -70,7 +60,7 @@ const FeatureAccordion = ({ title, items }: { title: string; items: Feature[] })
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 0 }}
                                             transition={{ delay: still ? 0 : 0.2 }}
-                                            className="mt-1 text-sm text-slate-200"
+                                            className="mt-1 text-sm"
                                         >
                                             {f.text}
                                         </motion.p>
