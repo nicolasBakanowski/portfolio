@@ -1,3 +1,7 @@
+import type { ParticleShape } from "../components/breakdown/ParticleShapes";
+import type { Story } from "../components/breakdown/OrderStory";
+import type { Feature } from "../components/breakdown/FeatureAccordion";
+
 export type Lang = "es" | "en";
 
 type Experience = {
@@ -10,11 +14,14 @@ type Experience = {
 };
 
 export type Breakdown = {
+    particles?: { shapes: ParticleShape[]; labels: string[] };
     layersTitle: string;
     hint: string;
-    flowTitle: string;
     layers: { name: string; tech: string; text: string }[];
-    flow: { title: string; text: string }[];
+    flowTitle?: string;
+    flow?: { title: string; text: string }[];
+    story?: Story;
+    features?: { title: string; items: Feature[] };
     stats: { value: number; label: string }[];
 };
 
@@ -204,6 +211,54 @@ export const translations: Record<Lang, Dictionary> = {
                         "Flujo completo de compra con carrito persistente y checkout para retiro o envío, seguimiento de pedidos en tiempo real con Socket.io y confirmaciones por WhatsApp, panel administrativo de productos, pedidos y sorteos. Seguridad con JWT, Google OAuth, roles y rate limiting. Deploy en VPS con Nginx, PM2 y Docker.",
                     tags: tags.vueltabuena,
                     link: "https://vueltabuena.com",
+                    breakdown: {
+                        particles: { shapes: ["bottle", "bag", "pin"], labels: ["Elegís", "Pagás", "Te llega"] },
+                        layersTitle: "Cómo está armado",
+                        hint: "Tocá una capa para ver qué hace.",
+                        layers: [
+                            { name: "Datos", tech: "MySQL · Sequelize", text: "22 modelos y 37 migraciones: productos, combos, pedidos, stock y sorteos." },
+                            { name: "Tiempo real", tech: "Redis · BullMQ · Socket.io", text: "Los pedidos entran a una cola y cada cambio se emite al instante." },
+                            { name: "API", tech: "Express · JWT", text: "41 endpoints con Google OAuth, roles, rate limiting y Swagger." },
+                            { name: "Estado", tech: "Redux Toolkit · redux-persist", text: "El carrito sobrevive aunque cierres la pestaña." },
+                            { name: "Pantallas", tech: "Next.js · Framer Motion", text: "Tienda, checkout, seguimiento del pedido y panel de administración." },
+                        ],
+                        story: {
+                            title: "La vida de un pedido",
+                            hint: "Deslizá para seguirlo.",
+                            steps: [
+                                { title: "Carrito", text: "Agregás productos y el stock queda reservado 15 minutos.", visual: "cart" },
+                                { title: "Pago", text: "Mercado Pago o efectivo, con retiro o envío.", visual: "pay" },
+                                { title: "Cola", text: "El pedido entra a una cola en Redis y se guarda en una transacción.", visual: "queue" },
+                                { title: "En vivo", text: "Llega al panel del local al instante, por Socket.io.", visual: "live" },
+                                { title: "Seguimiento", text: "El cliente ve cada cambio de estado sin recargar.", visual: "status" },
+                            ],
+                            sample: {
+                                order: "Pedido #1043",
+                                items: ["Fernet 750 ml × 1", "Coca-Cola 2,25 L × 2", "Hielo 3 kg × 1"],
+                                reserved: "Stock reservado · 15:00",
+                                methods: ["Mercado Pago", "Efectivo"],
+                                queue: "Cola de pedidos",
+                                toast: "Nuevo pedido",
+                                statuses: ["Pendiente", "Confirmado", "Terminado", "Entregado"],
+                            },
+                        },
+                        features: {
+                            title: "Lo que incluye",
+                            items: [
+                                { icon: "store", title: "Tienda", text: "Catálogo por categorías, combos y carrito persistente." },
+                                { icon: "card", title: "Checkout", text: "Mercado Pago o efectivo, retiro o envío, con stock reservado." },
+                                { icon: "live", title: "Tiempo real", text: "Pedidos y stock que se actualizan solos en todas las pantallas." },
+                                { icon: "gift", title: "Sorteos", text: "Sorteos con progreso en vivo y notificaciones push." },
+                                { icon: "admin", title: "Panel", text: "Productos, stock, gastos, ganancias y métricas del negocio." },
+                            ],
+                        },
+                        stats: [
+                            { value: 41, label: "endpoints" },
+                            { value: 22, label: "modelos" },
+                            { value: 37, label: "migraciones" },
+                            { value: 67, label: "tests" },
+                        ],
+                    },
                 },
                 {
                     title: "Clubber",
@@ -389,6 +444,54 @@ export const translations: Record<Lang, Dictionary> = {
                         "Full purchase flow with persistent cart and checkout for pickup or delivery, real-time order tracking with Socket.io and WhatsApp confirmations, and an admin panel for products, orders and giveaways. Security with JWT, Google OAuth, roles and rate limiting. Deployed on a VPS with Nginx, PM2 and Docker.",
                     tags: tags.vueltabuena,
                     link: "https://vueltabuena.com",
+                    breakdown: {
+                        particles: { shapes: ["bottle", "bag", "pin"], labels: ["Pick", "Pay", "Delivered"] },
+                        layersTitle: "How it's built",
+                        hint: "Tap a layer to see what it does.",
+                        layers: [
+                            { name: "Data", tech: "MySQL · Sequelize", text: "22 models and 37 migrations: products, bundles, orders, stock and giveaways." },
+                            { name: "Real time", tech: "Redis · BullMQ · Socket.io", text: "Orders go into a queue and every change is broadcast instantly." },
+                            { name: "API", tech: "Express · JWT", text: "41 endpoints with Google OAuth, roles, rate limiting and Swagger." },
+                            { name: "State", tech: "Redux Toolkit · redux-persist", text: "The cart survives even if you close the tab." },
+                            { name: "Screens", tech: "Next.js · Framer Motion", text: "Store, checkout, order tracking and admin panel." },
+                        ],
+                        story: {
+                            title: "The life of an order",
+                            hint: "Scroll to follow it.",
+                            steps: [
+                                { title: "Cart", text: "You add products and the stock is held for 15 minutes.", visual: "cart" },
+                                { title: "Payment", text: "Mercado Pago or cash, for pickup or delivery.", visual: "pay" },
+                                { title: "Queue", text: "The order enters a Redis queue and is saved in a transaction.", visual: "queue" },
+                                { title: "Live", text: "It reaches the store's panel instantly, over Socket.io.", visual: "live" },
+                                { title: "Tracking", text: "The customer sees every status change without reloading.", visual: "status" },
+                            ],
+                            sample: {
+                                order: "Order #1043",
+                                items: ["Fernet 750 ml × 1", "Coca-Cola 2.25 L × 2", "Ice 3 kg × 1"],
+                                reserved: "Stock held · 15:00",
+                                methods: ["Mercado Pago", "Cash"],
+                                queue: "Order queue",
+                                toast: "New order",
+                                statuses: ["Pending", "Confirmed", "Ready", "Delivered"],
+                            },
+                        },
+                        features: {
+                            title: "What's inside",
+                            items: [
+                                { icon: "store", title: "Store", text: "Catalog by category, bundles and a persistent cart." },
+                                { icon: "card", title: "Checkout", text: "Mercado Pago or cash, pickup or delivery, with stock held." },
+                                { icon: "live", title: "Real time", text: "Orders and stock that update themselves on every screen." },
+                                { icon: "gift", title: "Giveaways", text: "Giveaways with live progress and push notifications." },
+                                { icon: "admin", title: "Panel", text: "Products, stock, expenses, earnings and business metrics." },
+                            ],
+                        },
+                        stats: [
+                            { value: 41, label: "endpoints" },
+                            { value: 22, label: "models" },
+                            { value: 37, label: "migrations" },
+                            { value: 67, label: "tests" },
+                        ],
+                    },
                 },
                 {
                     title: "Clubber",
