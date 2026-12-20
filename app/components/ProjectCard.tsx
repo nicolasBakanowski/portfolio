@@ -5,6 +5,7 @@ import { FaExternalLinkAlt } from "react-icons/fa";
 import Image from "next/image";
 import TiltCard from "./TiltCard";
 import ProjectBreakdown from "./ProjectBreakdown";
+import KineticText from "./breakdown/KineticText";
 import type { Breakdown } from "../i18n/translations";
 
 interface ProjectCardProps {
@@ -74,7 +75,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                         <h3 className="text-2xl font-bold font-[Orbitron] neon-text-white mb-4">{title}</h3>
                         {breakdown ? (
                             <>
-                                <p className="text-gray-300 text-base font-[Inter] mb-4">{description}</p>
+                                <KineticText text={description} className="text-gray-300 text-base font-[Inter] mb-4" />
                                 <div className="w-full mb-6">
                                     <ProjectBreakdown data={breakdown} />
                                 </div>

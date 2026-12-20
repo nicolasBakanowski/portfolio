@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Banknote, CircleCheck, ClipboardList, FileText, Truck, Wrench } from "lucide-react";
 import type { Breakdown } from "../i18n/translations";
+import ParticleShapes from "./breakdown/ParticleShapes";
+import OrderStory from "./breakdown/OrderStory";
+import FeatureAccordion from "./breakdown/FeatureAccordion";
 
 /** Colores de cada capa, de abajo (datos) hacia arriba (pantallas). */
 const COLORS = ["#6366f1", "#3b82f6", "#38bdf8", "#22d3ee", "#a5f3fc"];
@@ -57,6 +60,11 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
 
     return (
         <div className="w-full text-left font-[Inter]">
+            {data.particles && (
+                <div className="mb-6">
+                    <ParticleShapes shapes={data.particles.shapes} labels={data.particles.labels} />
+                </div>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-4 md:gap-8 items-center">
                 <svg viewBox="0 0 620 580" className="w-full h-auto overflow-visible" role="img" aria-label={data.layersTitle}>
                     <motion.ellipse
@@ -138,10 +146,18 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
                 </div>
             </div>
 
+            {data.story && (
+                <div className="mt-8">
+                    <OrderStory story={data.story} />
+                </div>
+            )}
+
+            {data.flow && (
+                <>
             <h4 className="mt-8 text-lg font-bold font-[Orbitron] text-white text-center">{data.flowTitle}</h4>
             <div className="relative mt-5 grid grid-cols-3 md:grid-cols-6 gap-x-2 gap-y-5">
                 <div className="hidden md:block absolute left-[8%] right-[8%] top-7 h-0.5 bg-sky-400/20" aria-hidden="true" />
-                {data.flow.map((step, i) => {
+                {data.flow?.map((step, i) => {
                     const Icon = FLOW_ICONS[i % FLOW_ICONS.length];
                     return (
                         <div key={step.title} className="relative flex flex-col items-center text-center">
@@ -157,7 +173,7 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
                                               scale: [1, 1.12, 1],
                                           }
                                 }
-                                transition={still ? undefined : { duration: 1.4, delay: 1 + i * 0.9, repeat: Infinity, repeatDelay: data.flow.length * 0.9 - 1.4 }}
+                                transition={still ? undefined : { duration: 1.4, delay: 1 + i * 0.9, repeat: Infinity, repeatDelay: (data.flow?.length ?? 0) * 0.9 - 1.4 }}
                             >
                                 <Icon className="w-6 h-6 text-sky-200" aria-hidden="true" />
                             </motion.div>
@@ -167,6 +183,14 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
                     );
                 })}
             </div>
+                </>
+            )}
+
+            {data.features && (
+                <div className="mt-8">
+                    <FeatureAccordion title={data.features.title} items={data.features.items} />
+                </div>
+            )}
 
             <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
                 {data.stats.map((s) => (
