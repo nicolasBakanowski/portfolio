@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Geist, Geist_Mono, Orbitron, Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-// Archivo variable con eje de ancho: la misma familia sirve para títulos anchos y texto normal.
-const archivo = Archivo({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-orbitron',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-inter',
+});
 export const metadata: Metadata = {
   title: "Nicolas Bakanowski · Fullstack Developer",
   description:
@@ -35,9 +48,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // La variable de la fuente va en <html>: Tailwind define sus tokens de fuente en :root.
-    <html lang="es" className={archivo.variable}>
-      <body className="antialiased">
+    <html lang="es">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${inter.variable} antialiased`}
+      >
         {children}
         <Analytics />
       </body>

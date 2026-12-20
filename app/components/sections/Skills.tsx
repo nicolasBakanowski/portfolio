@@ -1,67 +1,120 @@
 "use client";
 
 import { useLanguage } from "../../i18n/LanguageContext";
-import SectionTitle from "../SectionTitle";
+import { motion } from "framer-motion";
 
 type Level = "daily" | "projects" | "learning";
 
-// El nivel se lee por el tono del texto, no por chips de colores.
-const tone: Record<Level, string> = {
-    daily: "text-ink",
-    projects: "text-mute",
-    learning: "text-dim",
+const levels: Record<Level, { chip: string; dot: string }> = {
+    daily: {
+        
+        chip: "border-ciberblue text-white shadow-[0_0_10px_#38bdf870]",
+        dot: "bg-ciberblue shadow-[0_0_8px_#38bdf8]",
+    },
+    projects: {
+        
+        chip: "border-indigo-400/60 text-indigo-200",
+        dot: "bg-indigo-400",
+    },
+    learning: {
+        
+        chip: "border-gray-500 text-gray-400",
+        dot: "bg-gray-500",
+    },
 };
 
-const categories: [string, Level][][] = [
-    [["TypeScript", "daily"], ["JavaScript", "daily"], ["Python", "projects"], ["SQL", "projects"], ["Java", "learning"]],
-    [
-        ["React", "daily"], ["Next.js", "daily"], ["Redux Toolkit", "daily"], ["Tailwind CSS", "daily"],
-        ["TanStack Query", "projects"], ["React Hook Form", "projects"], ["Framer Motion", "projects"],
-        ["Sass", "projects"], ["React Native", "projects"], ["Angular", "learning"],
-    ],
-    [["Node.js", "daily"], ["Express", "daily"], ["NestJS", "projects"], ["Socket.io", "projects"], ["FastAPI", "projects"], ["Flask", "projects"], ["Spring Boot", "learning"]],
-    [
-        ["MySQL", "daily"], ["Sequelize", "daily"], ["PostgreSQL", "projects"], ["Prisma", "projects"], ["SQLAlchemy", "projects"],
-        ["Redis", "projects"], ["MongoDB", "projects"], ["Mongoose", "projects"],
-    ],
-    [["JWT", "daily"], ["OAuth2", "projects"], ["Mercado Pago", "projects"], ["Swagger", "projects"], ["Sentry", "projects"], ["Stripe", "learning"]],
-    [
-        ["Docker", "daily"], ["Vercel", "daily"], ["Git", "daily"], ["Nginx", "projects"], ["PM2", "projects"], ["BullMQ", "projects"],
-        ["Jest", "projects"], ["Vitest", "projects"], ["pytest", "projects"], ["JUnit", "learning"],
-    ],
+const categories: { items: [string, Level][] }[] = [
+    {
+        
+        items: [["TypeScript", "daily"], ["JavaScript", "daily"], ["Python", "projects"], ["SQL", "projects"], ["Java", "learning"]],
+    },
+    {
+        
+        items: [
+            ["React", "daily"], ["Next.js", "daily"], ["Redux Toolkit", "daily"], ["Tailwind CSS", "daily"],
+            ["TanStack Query", "projects"], ["React Hook Form", "projects"], ["Framer Motion", "projects"],
+            ["Sass", "projects"], ["React Native", "projects"], ["Angular", "learning"],
+        ],
+    },
+    {
+        
+        items: [
+            ["Node.js", "daily"], ["Express", "daily"], ["Socket.io", "projects"], ["FastAPI", "projects"],
+            ["Flask", "projects"], ["Spring Boot", "learning"],
+        ],
+    },
+    {
+        
+        items: [
+            ["MySQL", "daily"], ["Sequelize", "daily"], ["PostgreSQL", "projects"], ["SQLAlchemy", "projects"],
+            ["MongoDB", "projects"], ["Mongoose", "projects"],
+        ],
+    },
+    {
+        
+        items: [["JWT", "daily"], ["OAuth2", "projects"], ["Mercado Pago", "projects"], ["Swagger", "projects"], ["Sentry", "projects"], ["Stripe", "learning"]],
+    },
+    {
+        
+        items: [
+            ["Docker", "daily"], ["Vercel", "daily"], ["Git", "daily"], ["Nginx", "projects"], ["PM2", "projects"],
+            ["Jest", "projects"], ["Vitest", "projects"], ["pytest", "projects"], ["JUnit", "learning"],
+        ],
+    },
 ];
 
 const Skills = () => {
     const { t } = useLanguage();
     return (
-        <section id="skills" className="relative overflow-hidden py-24 md:py-32">
-            <div className="px-5 md:px-8">
-                <SectionTitle>{t.skills.title}</SectionTitle>
+        <section id="skills" className="relative py-24 px-6 text-center overflow-hidden">
+            <div className="absolute inset-0 bg-grid" aria-hidden />
+            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg relative">
+                {t.skills.title}
+            </h2>
+
+            <div className="relative w-full flex justify-center my-10">
+                <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1 }}
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
+                />
             </div>
 
-            <div className="mx-auto mt-12 max-w-6xl px-5 md:px-8">
-                <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-                    {(Object.keys(tone) as Level[]).map((lvl) => (
-                        <span key={lvl} className={tone[lvl]}>
-                            {t.skills.levels[lvl]}
-                        </span>
-                    ))}
-                </p>
+            {/* Leyenda */}
+            <div className="relative flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 font-[Inter] text-sm text-gray-300">
+                {(Object.keys(levels) as Level[]).map((lvl) => (
+                    <span key={lvl} className="flex items-center gap-2">
+                        <span className={`w-3 h-3 rounded-full ${levels[lvl].dot}`} />
+                        {t.skills.levels[lvl]}
+                    </span>
+                ))}
+            </div>
 
-                <dl className="mt-6 border-t border-line">
-                    {categories.map((items, i) => (
-                        <div key={t.skills.categories[i]} className="grid gap-2 border-b border-line py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
-                            <dt className="text-sm text-dim md:pt-1.5">{t.skills.categories[i]}</dt>
-                            <dd className="flex flex-wrap gap-x-5 gap-y-1 text-xl md:text-2xl">
-                                {items.map(([name, lvl]) => (
-                                    <span key={name} className={`${tone[lvl]} transition-colors hover:text-accent`}>
-                                        {name}
-                                    </span>
-                                ))}
-                            </dd>
+            <div className="relative max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {categories.map((cat, i) => (
+                    <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: i * 0.1 }}
+                        className="bg-slate-950/85 border border-sky-400/25 rounded-xl p-5 hover:border-ciberblue/60 transition-colors"
+                    >
+                        <h3 className="font-[Orbitron] text-ciberblue text-lg mb-4">{t.skills.categories[i]}</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {cat.items.map(([name, lvl]) => (
+                                <span
+                                    key={name}
+                                    className={`font-[Inter] text-sm border rounded px-2.5 py-1 bg-black/60 ${levels[lvl].chip}`}
+                                >
+                                    {name}
+                                </span>
+                            ))}
                         </div>
-                    ))}
-                </dl>
+                    </motion.div>
+                ))}
             </div>
         </section>
     );

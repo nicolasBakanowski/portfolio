@@ -9,7 +9,7 @@ import OrderStory from "./breakdown/OrderStory";
 import FeatureAccordion from "./breakdown/FeatureAccordion";
 
 /** Colores de cada capa, de abajo (datos) hacia arriba (pantallas). */
-const COLORS = ["#474744", "#6b6a66", "#9a9994", "#cfcfcb", "#e5642f"];
+const COLORS = ["#6366f1", "#3b82f6", "#38bdf8", "#22d3ee", "#a5f3fc"];
 const FLOW_ICONS = [Truck, ClipboardList, Wrench, CircleCheck, FileText, Banknote];
 
 // Geometría de cada losa isométrica (coordenadas del viewBox).
@@ -20,7 +20,7 @@ const TH = 26;
 const closedY = (i: number) => 330 - i * 26;
 const openY = (i: number) => 480 - i * 102;
 const pts = (a: number[][]) => a.map((p) => p.join(",")).join(" ");
-const shade = (c: string, pct: number) => `color-mix(in srgb, ${c}, #141413 ${pct}%)`;
+const shade = (c: string, pct: number) => `color-mix(in srgb, ${c}, #060d1a ${pct}%)`;
 
 /** Número que cuenta desde 0 hasta su valor la primera vez que se muestra. */
 const CountUp = ({ value, still }: { value: number; still: boolean }) => {
@@ -59,7 +59,7 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
     const layer = data.layers[sel];
 
     return (
-        <div className="w-full text-left">
+        <div className="w-full text-left font-[Inter]">
             {data.particles && (
                 <div className="mb-6">
                     <ParticleShapes shapes={data.particles.shapes} labels={data.particles.labels} />
@@ -108,13 +108,13 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
                                 <polygon
                                     points={pts([[CX, -HH], [CX + HW, 0], [CX, HH], [CX - HW, 0]])}
                                     style={{ fill: c }}
-                                    stroke={active ? "#ececea" : "none"}
+                                    stroke={active ? "#ffffff" : "none"}
                                     strokeWidth={4}
                                 />
                                 <polyline points={pts([[CX - HW, 0], [CX, -HH], [CX + HW, 0]])} fill="none" stroke="#fff" strokeOpacity={0.45} strokeWidth={2} />
                                 <motion.g initial={false} animate={{ opacity: open ? 1 : 0 }} transition={{ delay: open ? 0.5 : 0 }}>
                                     <line x1={CX + HW + 8} y1={0} x2={CX + HW + 30} y2={0} stroke={c} strokeWidth={2} />
-                                    <text x={CX + HW + 38} y={9} fill={active ? "#ececea" : "#9a9994"} fontSize={27} fontWeight={700}>
+                                    <text x={CX + HW + 38} y={9} fill={active ? "#ffffff" : "#94a3b8"} fontSize={27} fontWeight={700}>
                                         {l.name}
                                     </text>
                                 </motion.g>
@@ -124,9 +124,9 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
                 </svg>
 
                 <div>
-                    <h4 className="text-xl md:text-2xl font-bold display text-ink">{data.layersTitle}</h4>
-                    <p className="mt-1 text-sm text-dim">{data.hint}</p>
-                    <div className="mt-4 min-h-36 border-t-2 border-accent pt-4" aria-live="polite">
+                    <h4 className="text-xl md:text-2xl font-bold font-[Orbitron] text-white">{data.layersTitle}</h4>
+                    <p className="mt-1 text-sm text-slate-400">{data.hint}</p>
+                    <div className="mt-4 min-h-36 rounded-xl border border-sky-400/25 bg-slate-900/70 p-5" aria-live="polite">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={sel}
@@ -138,8 +138,8 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
                                 <p className="text-xs font-semibold" style={{ color: COLORS[sel] }}>
                                     {layer.tech}
                                 </p>
-                                <p className="mt-1 text-lg font-bold text-ink">{layer.name}</p>
-                                <p className="mt-2 text-mute">{layer.text}</p>
+                                <p className="mt-1 text-lg font-bold text-white">{layer.name}</p>
+                                <p className="mt-2 text-slate-300">{layer.text}</p>
                             </motion.div>
                         </AnimatePresence>
                     </div>
@@ -154,31 +154,31 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
 
             {data.flow && (
                 <>
-            <h4 className="mt-8 text-lg font-bold display text-ink text-center">{data.flowTitle}</h4>
+            <h4 className="mt-8 text-lg font-bold font-[Orbitron] text-white text-center">{data.flowTitle}</h4>
             <div className="relative mt-5 grid grid-cols-3 md:grid-cols-6 gap-x-2 gap-y-5">
-                <div className="hidden md:block absolute left-[8%] right-[8%] top-7 h-0.5 bg-line" aria-hidden="true" />
+                <div className="hidden md:block absolute left-[8%] right-[8%] top-7 h-0.5 bg-sky-400/20" aria-hidden="true" />
                 {data.flow?.map((step, i) => {
                     const Icon = FLOW_ICONS[i % FLOW_ICONS.length];
                     return (
                         <div key={step.title} className="relative flex flex-col items-center text-center">
                             <motion.div
-                                className="w-14 h-14 grid place-items-center border-2 bg-surface"
+                                className="w-14 h-14 rounded-full grid place-items-center border-2 bg-slate-900"
                                 initial={false}
                                 animate={
                                     still
-                                        ? { borderColor: "#33322e" }
+                                        ? { borderColor: "rgba(56,189,248,0.5)" }
                                         : {
-                                              borderColor: ["#33322e", "#e5642f", "#33322e"],
-                                              backgroundColor: ["#1c1c1a", "#3a2116", "#1c1c1a"],
+                                              borderColor: ["rgba(56,189,248,0.25)", "#38bdf8", "rgba(56,189,248,0.25)"],
+                                              backgroundColor: ["#0f172a", "#0c4a6e", "#0f172a"],
                                               scale: [1, 1.12, 1],
                                           }
                                 }
                                 transition={still ? undefined : { duration: 1.4, delay: 1 + i * 0.9, repeat: Infinity, repeatDelay: (data.flow?.length ?? 0) * 0.9 - 1.4 }}
                             >
-                                <Icon className="w-6 h-6 text-ink" aria-hidden="true" />
+                                <Icon className="w-6 h-6 text-sky-200" aria-hidden="true" />
                             </motion.div>
-                            <p className="mt-2 text-sm font-bold text-ink">{step.title}</p>
-                            <p className="text-xs text-dim">{step.text}</p>
+                            <p className="mt-2 text-sm font-bold text-white">{step.title}</p>
+                            <p className="text-xs text-slate-400">{step.text}</p>
                         </div>
                     );
                 })}
@@ -194,11 +194,11 @@ const ProjectBreakdown = ({ data }: { data: Breakdown }) => {
 
             <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
                 {data.stats.map((s) => (
-                    <div key={s.label} className="border-t-2 border-line pt-3">
-                        <p className="text-3xl font-semibold tabular-nums text-ink">
+                    <div key={s.label} className="rounded-xl border border-sky-400/20 bg-sky-400/5 py-3 text-center">
+                        <p className="text-3xl font-bold font-[Orbitron] text-ciberblue">
                             <CountUp value={s.value} still={still} />
                         </p>
-                        <p className="text-sm text-dim">{s.label}</p>
+                        <p className="text-xs text-slate-400">{s.label}</p>
                     </div>
                 ))}
             </div>

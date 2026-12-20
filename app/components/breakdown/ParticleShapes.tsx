@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export type ParticleShape = "bottle" | "bag" | "pin" | "drop" | "car" | "bell";
 
-type Particle = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; color: string };
+type Particle = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; hue: number };
 
 /** Dibuja la silueta de una figura centrada, en coordenadas de un lienzo de alto h. */
 const drawShape = (ctx: CanvasRenderingContext2D, shape: ParticleShape, w: number, h: number) => {
@@ -128,7 +128,7 @@ const ParticleShapes = ({ shapes, labels }: { shapes: ParticleShape[]; labels: s
                 vy: 0,
                 tx,
                 ty,
-                color: i % 6 === 0 ? "#e5642f" : i % 3 === 0 ? "#9a9994" : "#ececea",
+                hue: 185 + (i % 40),
             };
         });
 
@@ -155,7 +155,7 @@ const ParticleShapes = ({ shapes, labels }: { shapes: ParticleShape[]; labels: s
         const draw = () => {
             ctx.clearRect(0, 0, W, H);
             for (const p of parts) {
-                ctx.fillStyle = p.color;
+                ctx.fillStyle = `hsl(${p.hue} 90% 68%)`;
                 ctx.fillRect(p.x, p.y, 2.4, 2.4);
             }
         };
@@ -229,7 +229,7 @@ const ParticleShapes = ({ shapes, labels }: { shapes: ParticleShape[]; labels: s
                 <AnimatePresence mode="wait">
                     <motion.p
                         key={idx}
-                        className="text-lg font-bold display text-ink"
+                        className="text-lg font-bold font-[Orbitron] text-white"
                         initial={still ? false : { opacity: 0, y: 10, letterSpacing: "0.3em" }}
                         animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }}
                         exit={still ? undefined : { opacity: 0, y: -10 }}

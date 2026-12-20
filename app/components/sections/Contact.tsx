@@ -1,59 +1,61 @@
 "use client";
 
 import { useLanguage } from "../../i18n/LanguageContext";
-import SectionTitle from "../SectionTitle";
+import { motion } from "framer-motion";
+import { FaEnvelope, FaFileDownload, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 
-const EMAIL = "nicolasbakanowski@gmail.com";
-
-const links = [
-    { label: "LinkedIn", value: "in/nicolasbakanowski", href: "https://linkedin.com/in/nicolasbakanowski" },
-    { label: "GitHub", value: "nicolasBakanowski", href: "https://github.com/nicolasBakanowski" },
-    { label: "WhatsApp", value: "+54 358 437 9276", href: "https://wa.me/543584379276" },
+const baseLinks = [
+    { label: "Email", href: "mailto:nicolasbakanowski@gmail.com", icon: FaEnvelope },
+    { label: "LinkedIn", href: "https://linkedin.com/in/nicolasbakanowski", icon: FaLinkedin },
+    { label: "GitHub", href: "https://github.com/nicolasBakanowski", icon: FaGithub },
+    { label: "WhatsApp", href: "https://wa.me/543584379276", icon: FaWhatsapp },
 ];
 
 const Contact = () => {
     const { t } = useLanguage();
+    const links = [...baseLinks, { label: t.cv.download, href: t.cv.href, icon: FaFileDownload }];
     return (
-        <section id="contact" className="relative overflow-hidden bg-accent pb-10 pt-24 text-accent-ink md:pt-32">
-            <div className="px-5 md:px-8 [&_h2]:text-accent-ink">
-                <SectionTitle align="right">{t.contact.title}</SectionTitle>
+        <section id="contact" className="relative py-24 px-6 text-center border-t border-sky-400/20">
+            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
+                {t.contact.title}
+            </h2>
+
+            <div className="w-full flex justify-center my-10">
+                <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1 }}
+                    className="w-40 h-1 rounded-full bg-gradient-to-r from-transparent via-ciberblue to-transparent shadow-[0_0_12px_#38bdf8]"
+                />
             </div>
 
-            <div className="mx-auto mt-12 max-w-6xl px-5 md:px-8">
-                <p className="max-w-xl text-xl md:text-2xl">{t.contact.lead}</p>
-                <a
-                    href={`mailto:${EMAIL}`}
-                    className="mt-6 inline-block break-all text-3xl font-bold underline decoration-2 underline-offset-[6px] hover:decoration-4 md:text-5xl"
-                >
-                    {EMAIL}
-                </a>
+            <p className="font-[Inter] text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10">
+                {t.contact.lead}
+                <br />
+                <span className="text-gray-400 text-sm">{t.contact.details}</span>
+            </p>
 
-                <dl className="mt-12 grid gap-x-10 border-t border-accent-ink/25 sm:grid-cols-2 lg:grid-cols-4">
-                    {links.map((l) => (
-                        <div key={l.label} className="border-b border-accent-ink/25 py-4">
-                            <dt className="text-sm opacity-70">{l.label}</dt>
-                            <dd>
-                                <a href={l.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline-offset-4 hover:underline">
-                                    {l.value}
-                                </a>
-                            </dd>
-                        </div>
-                    ))}
-                    <div className="border-b border-accent-ink/25 py-4">
-                        <dt className="text-sm opacity-70">CV</dt>
-                        <dd>
-                            <a href={t.cv.href} download className="font-semibold underline-offset-4 hover:underline">
-                                {t.cv.download}
-                            </a>
-                        </dd>
-                    </div>
-                </dl>
-
-                <div className="mt-16 flex flex-wrap justify-between gap-4 text-sm opacity-70">
-                    <p>{t.contact.details}</p>
-                    <p>© {new Date().getFullYear()} Nicolas Bakanowski</p>
-                </div>
+            <div className="flex flex-wrap justify-center gap-4">
+                {links.map(({ label, href, icon: Icon }, i) => (
+                    <motion.a
+                        key={label}
+                        href={href}
+                        target={href.startsWith("http") ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: i * 0.1 }}
+                        className="flex items-center gap-3 text-lg border border-ciberblue/60 bg-sky-400/5 font-medium rounded-lg px-5 py-3 text-white transition-all duration-300 hover:bg-ciberbluedown hover:shadow-[0_0_15px_#38bdf8]"
+                    >
+                        <Icon className="w-5 h-5 text-ciberblue" />
+                        {label}
+                    </motion.a>
+                ))}
             </div>
+
+            <p className="mt-16 font-[Inter] text-xs text-gray-500">© {new Date().getFullYear()} Nicolas Bakanowski</p>
         </section>
     );
 };

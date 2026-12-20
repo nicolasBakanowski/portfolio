@@ -1,7 +1,6 @@
 import type { ParticleShape } from "../components/breakdown/ParticleShapes";
 import type { Story } from "../components/breakdown/OrderStory";
 import type { Feature } from "../components/breakdown/FeatureAccordion";
-import type { Cover } from "../components/Drawings";
 
 export type Lang = "es" | "en";
 
@@ -26,14 +25,13 @@ export type Breakdown = {
     stats: { value: number; label: string }[];
 };
 
-export type Project = {
+type Project = {
     title: string;
     description: string;
     details: string;
     tags: string[];
     link?: string;
     badge?: string;
-    cover?: Cover;
     breakdown?: Breakdown;
 };
 
@@ -41,10 +39,10 @@ export type Dictionary = {
     meta: { htmlLang: string };
     nav: { home: string; about: string; experience: string; projects: string; skills: string; contact: string; openMenu: string; closeMenu: string };
     cv: { href: string; short: string; download: string };
-    home: { role: string; stack: string; linksLabel: string; seeProjects: string; contactMe: string };
-    about: { title: string; paragraphs: string[]; facts: { title: string; text: string }[] };
+    home: { status: string; titleStart: string; titleHighlight: string; subtitle: string; moreAboutMe: string; seeProjects: string; contactMe: string };
+    about: { title: string; paragraphs: [string, string, string]; facts: { title: string; text: string }[] };
     experience: { title: string; present: string; ownProducts: string; items: Experience[] };
-    projects: { title: string; hint: string; seeDetails: string; seeBreakdown: string; seeSite: string; close: string; prev: string; next: string; items: Project[] };
+    projects: { title: string; seeDetails: string; seeSite: string; close: string; screenshotOf: string; items: Project[] };
     skills: { title: string; levels: { daily: string; projects: string; learning: string }; categories: string[] };
     contact: { title: string; lead: string; details: string };
 };
@@ -73,28 +71,30 @@ export const translations: Record<Lang, Dictionary> = {
         },
         cv: { href: "/Nicolas-Bakanowski-CV.pdf", short: "CV", download: "Descargar CV" },
         home: {
-            role: "Desarrollador fullstack en Río Cuarto, Argentina.",
-            stack: "React, Next.js, TypeScript, Node.js y Python.",
-            linksLabel: "Accesos rápidos",
+            status: "Abierto a nuevas oportunidades",
+            titleStart: "Construyo productos web",
+            titleHighlight: "de punta a punta",
+            subtitle: "Transformo tu idea en una solución digital a medida.",
+            moreAboutMe: "Conocé más sobre mí",
             seeProjects: "Ver proyectos",
-            contactMe: "Escribime",
+            contactMe: "Contáctame",
         },
         about: {
             title: "Sobre mí",
             paragraphs: [
                 "Soy Fullstack Developer y me especializo en React, Next.js, TypeScript, Node.js y Python. Me gusta construir productos completos: desde la interfaz y la experiencia de usuario hasta las APIs, las bases de datos, la autenticación y el deploy.",
                 "Trabajé en plataformas de reserva de alojamiento, e-commerce, venta de entradas y sistemas de gestión. Creé y vendí AyreFren, un SaaS para talleres, y hoy desarrollo Lubrix, un software de gestión para lubricentros.",
-                "En mis productos escribo tests de punta a punta, documento la arquitectura y despliego con Docker.",
+                "Me enfoco en entregar soluciones mantenibles, que funcionen bien en producción y resuelvan necesidades reales del negocio.",
             ],
             facts: [
-                { title: "Experiencia", text: "Desarrollando software desde 2020" },
-                { title: "Alcance", text: "Frontend y backend, de la idea al deploy" },
-                { title: "Formación", text: "Técnico Superior en Desarrollo de Software · ITEC Río Cuarto" },
-                { title: "Ubicación", text: "Río Cuarto, Argentina · trabajo remoto" },
+                { title: "Desde 2020", text: "desarrollando software de forma profesional" },
+                { title: "Frontend + Backend", text: "de la idea al deploy en producción" },
+                { title: "Técnico Superior", text: "en Desarrollo de Software · ITEC Río Cuarto" },
+                { title: "Río Cuarto, Argentina", text: "disponible para trabajo remoto" },
             ],
         },
         experience: {
-            title: "Experiencia",
+            title: "Mi Experiencia",
             present: "Presente",
             ownProducts: "Freelance / Personal",
             items: [
@@ -149,18 +149,14 @@ export const translations: Record<Lang, Dictionary> = {
             ],
         },
         projects: {
-            title: "Proyectos",
-            hint: "Arrastrá la galería o usá las flechas. Tocá el proyecto de adelante para ver cómo está armado.",
-            seeDetails: "Ver detalle",
-            seeBreakdown: "Ver cómo está armado",
-            seeSite: "Visitar el sitio",
+            title: "Mis Proyectos",
+            seeDetails: "Ver detalles →",
+            seeSite: "Ver sitio",
             close: "Cerrar",
-            prev: "Anterior",
-            next: "Siguiente",
+            screenshotOf: "Captura de",
             items: [
                 {
                     title: "Lubrix",
-                    cover: "car",
                     description: "SaaS de gestión para lubricentros con turnos, stock y recordatorios.",
                     details:
                         "Búsqueda de vehículos por patente con historial completo de servicios, fichas de clientes, turnos por sucursal con control de capacidad, recordatorios automáticos por WhatsApp según kilómetros o meses, y control de stock con transferencias entre sucursales. Arquitectura multi-sucursal con aislamiento de datos y login con Google.",
@@ -221,7 +217,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "DOZZZE",
-                    cover: "bed",
                     description: "Plataforma española de reserva de habitaciones, para DivergTech LLC.",
                     details:
                         "Flujo completo de reservas: búsqueda, filtrado, selección de habitaciones y borradores. Mapa interactivo con agrupación de marcadores y filtros por radio geográfico, más de 49 componentes reutilizables, autenticación con OAuth, internacionalización EN/ES, PWA mobile-first y tests de la lógica de precios con Vitest.",
@@ -229,7 +224,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "AyreFren",
-                    cover: "truck",
                     description: "SaaS de gestión para talleres de camiones.",
                     details:
                         "Órdenes de trabajo con roles para recepción, mecánicos y revisores; facturación con múltiples medios de pago y transacciones atómicas; reportes financieros de productividad, balances y liquidaciones. Autenticación JWT/OAuth2, documentación con Swagger, tests con pytest y entornos con Docker Compose. Desarrollado en equipo de 2 y vendido.",
@@ -264,7 +258,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "VueltaBuena",
-                    cover: "moto",
                     description: "E-commerce de bebidas multi-tienda con pedidos en tiempo real.",
                     details:
                         "Flujo completo de compra con carrito persistente y checkout para retiro o envío, seguimiento de pedidos en tiempo real con Socket.io y confirmaciones por WhatsApp, panel administrativo de productos, pedidos y sorteos. Seguridad con JWT, Google OAuth, roles y rate limiting. Deploy en VPS con Nginx, PM2 y Docker.",
@@ -321,7 +314,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "Clubber",
-                    cover: "ticket",
                     description: "Venta de entradas para eventos con Mercado Pago.",
                     details:
                         "Flujo de compra con precios dinámicos y promociones NxM integrado con Mercado Pago, sistema de RRPP con reparto automático y cupos, control de acceso con reingreso y check-in, PWA y SEO dinámico por evento. Principal desarrollador frontend.",
@@ -330,7 +322,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "Sitios web",
-                    cover: "browser",
                     description: "Landings y sitios para clientes de distintos rubros.",
                     details:
                         "Sitios para un bróker de seguros (heybroker.com.ar), un emprendimiento inmobiliario (altosdemargarita.com), un consultorio de psicología y una tienda de limpieza con pedidos por WhatsApp. Diseño responsive, rápido y optimizado para SEO.",
@@ -365,28 +356,30 @@ export const translations: Record<Lang, Dictionary> = {
         },
         cv: { href: "/Nicolas-Bakanowski-CV-English.pdf", short: "CV", download: "Download CV" },
         home: {
-            role: "Fullstack developer in Río Cuarto, Argentina.",
-            stack: "React, Next.js, TypeScript, Node.js and Python.",
-            linksLabel: "Quick links",
+            status: "Open to new opportunities",
+            titleStart: "I build web products",
+            titleHighlight: "end to end",
+            subtitle: "I turn your idea into a tailor-made digital solution.",
+            moreAboutMe: "Learn more about me",
             seeProjects: "See projects",
-            contactMe: "Get in touch",
+            contactMe: "Contact me",
         },
         about: {
             title: "About me",
             paragraphs: [
                 "I'm a Fullstack Developer specialized in React, Next.js, TypeScript, Node.js and Python. I enjoy building complete products: from the interface and user experience to APIs, databases, authentication and deployment.",
                 "I've worked on room booking platforms, e-commerce, event ticketing and management systems. I built and sold AyreFren, a SaaS for repair shops, and I'm currently building Lubrix, a management software for oil-change shops.",
-                "In my own products I write end-to-end tests, document the architecture and deploy with Docker.",
+                "I focus on delivering maintainable solutions that run reliably in production and solve real business needs.",
             ],
             facts: [
-                { title: "Experience", text: "Building software since 2020" },
-                { title: "Scope", text: "Frontend and backend, from idea to deploy" },
-                { title: "Education", text: "Higher Technical Degree in Software Development · ITEC Río Cuarto" },
-                { title: "Location", text: "Río Cuarto, Argentina · remote work" },
+                { title: "Since 2020", text: "building software professionally" },
+                { title: "Frontend + Backend", text: "from idea to production deploy" },
+                { title: "Higher Technical Degree", text: "in Software Development · ITEC Río Cuarto" },
+                { title: "Río Cuarto, Argentina", text: "available for remote work" },
             ],
         },
         experience: {
-            title: "Experience",
+            title: "My Experience",
             present: "Present",
             ownProducts: "Freelance / Personal",
             items: [
@@ -441,18 +434,14 @@ export const translations: Record<Lang, Dictionary> = {
             ],
         },
         projects: {
-            title: "Projects",
-            hint: "Drag the gallery or use the arrow keys. Tap the front project to see how it's built.",
-            seeDetails: "See details",
-            seeBreakdown: "See how it's built",
-            seeSite: "Visit the site",
+            title: "My Projects",
+            seeDetails: "See details →",
+            seeSite: "Visit site",
             close: "Close",
-            prev: "Previous",
-            next: "Next",
+            screenshotOf: "Screenshot of",
             items: [
                 {
                     title: "Lubrix",
-                    cover: "car",
                     description: "Management SaaS for oil-change shops with appointments, inventory and reminders.",
                     details:
                         "Vehicle lookup by license plate with full service history, customer records, appointments per branch with capacity control, automatic WhatsApp reminders based on mileage or time, and inventory with transfers between branches. Multi-branch architecture with data isolation and Google sign-in.",
@@ -513,7 +502,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "DOZZZE",
-                    cover: "bed",
                     description: "Spanish room booking platform, for DivergTech LLC.",
                     details:
                         "Complete booking flow: search, filtering, room selection and drafts. Interactive map with marker clustering and geographic radius filters, 49+ reusable components, OAuth authentication, EN/ES internationalization, a mobile-first PWA and Vitest tests for pricing logic.",
@@ -521,7 +509,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "AyreFren",
-                    cover: "truck",
                     description: "Management SaaS for truck repair shops.",
                     details:
                         "Work orders with roles for front desk, mechanics and inspectors; invoicing with multiple payment methods and atomic transactions; financial reports for productivity, balances and payouts. JWT/OAuth2 authentication, Swagger docs, pytest tests and Docker Compose environments. Built by a team of 2 and sold.",
@@ -556,7 +543,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "VueltaBuena",
-                    cover: "moto",
                     description: "Multi-store beverage e-commerce with real-time orders.",
                     details:
                         "Full purchase flow with persistent cart and checkout for pickup or delivery, real-time order tracking with Socket.io and WhatsApp confirmations, and an admin panel for products, orders and giveaways. Security with JWT, Google OAuth, roles and rate limiting. Deployed on a VPS with Nginx, PM2 and Docker.",
@@ -613,7 +599,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "Clubber",
-                    cover: "ticket",
                     description: "Event ticketing with Mercado Pago.",
                     details:
                         "Checkout with dynamic pricing and bundle promotions integrated with Mercado Pago, a promoter system with automatic allocation and quotas, door access control with re-entry and check-in, PWA and dynamic SEO per event. Lead frontend developer.",
@@ -622,7 +607,6 @@ export const translations: Record<Lang, Dictionary> = {
                 },
                 {
                     title: "Websites",
-                    cover: "browser",
                     description: "Landing pages and websites for clients in different industries.",
                     details:
                         "Websites for an insurance broker (heybroker.com.ar), a real estate development (altosdemargarita.com), a psychology practice and a cleaning-supplies shop with WhatsApp ordering. Responsive, fast and SEO-optimized.",
