@@ -42,7 +42,18 @@ export type Dictionary = {
     home: { status: string; titleStart: string; titleHighlight: string; subtitle: string; moreAboutMe: string; seeProjects: string; contactMe: string };
     about: { title: string; paragraphs: [string, string, string]; facts: { title: string; text: string }[] };
     experience: { title: string; present: string; ownProducts: string; items: Experience[] };
-    projects: { title: string; seeDetails: string; seeSite: string; close: string; screenshotOf: string; items: Project[] };
+    projects: {
+        title: string;
+        hint: string;
+        seeDetails: string;
+        seeBreakdown: string;
+        seeSite: string;
+        close: string;
+        prev: string;
+        next: string;
+        screenshotOf: string;
+        items: Project[];
+    };
     skills: { title: string; levels: { daily: string; projects: string; learning: string }; categories: string[] };
     contact: { title: string; lead: string; details: string };
 };
@@ -150,7 +161,11 @@ export const translations: Record<Lang, Dictionary> = {
         },
         projects: {
             title: "Mis Proyectos",
+            hint: "Arrastrá la galería o usá las flechas. Tocá el proyecto de adelante para ver cómo está armado.",
             seeDetails: "Ver detalles →",
+            seeBreakdown: "Ver cómo está armado →",
+            prev: "Anterior",
+            next: "Siguiente",
             seeSite: "Ver sitio",
             close: "Cerrar",
             screenshotOf: "Captura de",
@@ -435,7 +450,11 @@ export const translations: Record<Lang, Dictionary> = {
         },
         projects: {
             title: "My Projects",
+            hint: "Drag the gallery or use the arrow keys. Tap the front project to see how it's built.",
             seeDetails: "See details →",
+            seeBreakdown: "See how it's built →",
+            prev: "Previous",
+            next: "Next",
             seeSite: "Visit site",
             close: "Close",
             screenshotOf: "Screenshot of",

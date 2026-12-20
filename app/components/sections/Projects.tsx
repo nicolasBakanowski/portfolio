@@ -1,16 +1,112 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { motion } from "framer-motion";
-import ProjectCard from "../ProjectCard";
+import { ProjectCardFace, ProjectModal, type ProjectCardProps } from "../ProjectCard";
 
+/** Medidas de las tarjetas según el ancho de pantalla. */
+const useSizes = () => {
+    const [w, setW] = useState(1200);
+    useEffect(() => {
+        const on = () => setW(window.innerWidth);
+        on();
+        window.addEventListener("resize", on);
+        return () => window.removeEventListener("resize", on);
+    }, []);
+    return w < 640 ? { card: 240, height: 290 } : { card: 290, height: 310 };
+};
+
+/** Galería curva en 3D: los proyectos forman un cilindro que se arrastra o se gira con las flechas. */
 const Projects = () => {
     const { t } = useLanguage();
+    const items = t.projects.items;
+    const n = items.length;
+    const step = 360 / n;
+    const { card, height } = useSizes();
+    const radius = Math.round(card / 2 / Math.tan(Math.PI / n)) + 40;
+    const still = useReducedMotion() ?? false;
+
+    const rot = useMotionValue(0);
+    const [active, setActive] = useState(0);
+    const [open, setOpen] = useState<ProjectCardProps | null>(null);
+    const drag = useRef<{ x: number; r: number; moved: boolean } | null>(null);
+    const ringTransform = useTransform(rot, (r) => `translateZ(${-radius}px) rotateY(${r}deg)`);
+
+    useEffect(() => rot.on("change", (r) => setActive(((Math.round(-r / step) % n) + n) % n)), [rot, step, n]);
+
+    // Con el modal abierto: Escape lo cierra y la página de fondo no se desplaza.
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+        window.addEventListener("keydown", onKey);
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            document.body.style.overflow = prev;
+        };
+    }, [open]);
+
+    const goTo = useCallback(
+        (target: number) => {
+            const to = -target * step;
+            if (still) rot.set(to);
+            else animate(rot, to, { type: "spring", stiffness: 120, damping: 20 });
+        },
+        [rot, step, still]
+    );
+    const nearest = () => Math.round(-rot.get() / step);
+
+    const onDown = (e: React.PointerEvent) => {
+        drag.current = { x: e.clientX, r: rot.get(), moved: false };
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: React.PointerEvent) => {
+        const d = drag.current;
+        if (!d) return;
+        const dx = e.clientX - d.x;
+        if (Math.abs(dx) > 6) d.moved = true;
+        rot.set(d.r + dx * 0.25);
+    };
+    const onUp = (e: React.PointerEvent) => {
+        const d = drag.current;
+        drag.current = null;
+        if (!d) return;
+        if (d.moved) {
+            goTo(nearest());
+            return;
+        }
+        // Un toque: abre la tarjeta de adelante o gira hasta la que se tocó.
+        const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-card]");
+        if (!el) return;
+        const i = Number(el.dataset.card);
+        const cur = nearest();
+        const curIdx = ((cur % n) + n) % n;
+        if (i === curIdx) setOpen(items[i]);
+        else {
+            let delta = i - curIdx;
+            if (delta > n / 2) delta -= n;
+            if (delta < -n / 2) delta += n;
+            goTo(cur + delta);
+        }
+    };
+
+    const onKey = (e: React.KeyboardEvent) => {
+        if (e.key === "ArrowRight") goTo(nearest() + 1);
+        else if (e.key === "ArrowLeft") goTo(nearest() - 1);
+        else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen(items[active]);
+        }
+    };
+
+    const navBtn =
+        "min-h-11 px-5 rounded-lg border border-sky-400/40 text-sky-100 font-[Inter] text-sm hover:border-ciberblue hover:text-white hover:shadow-[0_0_12px_#38bdf880] transition";
+
     return (
         <section id="projects" className="relative py-24 px-6 text-center overflow-hidden">
-            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">
-                {t.projects.title}
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-semibold font-[Orbitron] neon-text-white drop-shadow-lg">{t.projects.title}</h2>
 
             <div className="w-full flex justify-center my-10">
                 <motion.div
@@ -22,11 +118,59 @@ const Projects = () => {
                 />
             </div>
 
-            <div className="mt-4 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center">
-                {t.projects.items.map((project) => (
-                    <ProjectCard key={project.title} {...project} />
-                ))}
+            <p className="mx-auto max-w-xl text-sm text-slate-400 font-[Inter]">{t.projects.hint}</p>
+
+            <div
+                className="relative mt-8 cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ciberblue"
+                style={{ height: height + 40, perspective: 1400 }}
+                onPointerDown={onDown}
+                onPointerMove={onMove}
+                onPointerUp={onUp}
+                onPointerCancel={() => (drag.current = null)}
+                onKeyDown={onKey}
+                tabIndex={0}
+                role="listbox"
+                aria-label={t.projects.title}
+                aria-activedescendant={`project-${active}`}
+            >
+                <motion.div className="absolute left-1/2 top-5" style={{ transformStyle: "preserve-3d", transform: ringTransform, width: 0, height: 0 }}>
+                    {items.map((p, i) => (
+                        <div
+                            key={p.title}
+                            id={`project-${i}`}
+                            role="option"
+                            aria-selected={i === active}
+                            data-card={i}
+                            className="absolute"
+                            style={{
+                                width: card,
+                                height,
+                                left: -card / 2,
+                                transform: `rotateY(${i * step}deg) translateZ(${radius}px)`,
+                                backfaceVisibility: "hidden",
+                            }}
+                        >
+                            <div className={`h-full transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-40"}`}>
+                                <ProjectCardFace {...p} active={i === active} />
+                            </div>
+                        </div>
+                    ))}
+                </motion.div>
             </div>
+
+            <div className="mx-auto mt-6 flex max-w-3xl items-center justify-between gap-4">
+                <button onClick={() => goTo(nearest() - 1)} className={navBtn}>
+                    {t.projects.prev}
+                </button>
+                <p className="font-[Orbitron] text-white" aria-live="polite">
+                    {items[active].title}
+                </p>
+                <button onClick={() => goTo(nearest() + 1)} className={navBtn}>
+                    {t.projects.next}
+                </button>
+            </div>
+
+            <AnimatePresence>{open && <ProjectModal project={open} onClose={() => setOpen(null)} />}</AnimatePresence>
         </section>
     );
 };
