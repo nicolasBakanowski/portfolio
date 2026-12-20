@@ -42,11 +42,11 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
     if (v === "plate")
         return (
             <div>
-                <div className="flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2">
-                    <Search className="h-4 w-4 text-slate-400" />
+                <div className="flex items-center gap-2 bg-raised px-3 py-2">
+                    <Search className="h-4 w-4 text-dim" />
                     <span className="rounded border-2 border-slate-200 bg-white px-2 font-mono text-sm font-bold tracking-widest text-slate-900">{s.plate}</span>
                 </div>
-                <p className="mt-2 text-sm font-bold text-white">{s.vehicle}</p>
+                <p className="mt-2 text-sm font-bold text-ink">{s.vehicle}</p>
                 <div className="mt-1 space-y-1">
                     {s.history?.map((h, i) => (
                         <motion.p
@@ -54,7 +54,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
                             initial={still ? false : { opacity: 0, y: 6 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 + i * 0.15 }}
-                            className="text-xs text-slate-400"
+                            className="text-xs text-dim"
                         >
                             {h}
                         </motion.p>
@@ -66,9 +66,9 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
         return (
             <div className="space-y-2">
                 {s.checklist?.map((c, i) => (
-                    <div key={c} className="flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-200">
+                    <div key={c} className="flex items-center gap-2 bg-raised px-3 py-2 text-sm text-ink">
                         <motion.span
-                            className="grid h-5 w-5 place-items-center rounded bg-ciberblue text-slate-950"
+                            className="grid h-5 w-5 place-items-center rounded bg-accent text-accent-ink"
                             initial={still ? false : { scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ delay: 0.25 + i * 0.3, type: "spring", stiffness: 400, damping: 15 }}
@@ -85,15 +85,15 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
             <div className="space-y-3">
                 {s.stock?.map((it, i) => (
                     <div key={it.name}>
-                        <div className="flex justify-between text-xs text-slate-300">
+                        <div className="flex justify-between text-xs text-mute">
                             <span>{it.name}</span>
-                            <motion.span initial={still ? false : { color: "#cbd5e1" }} animate={{ color: "#38bdf8" }} transition={{ delay: 0.8 }}>
+                            <motion.span initial={still ? false : { color: "#9a9994" }} animate={{ color: "#e5642f" }} transition={{ delay: 0.8 }}>
                                 {it.from} → {it.to}
                             </motion.span>
                         </div>
-                        <div className="mt-1 h-2 rounded-full bg-slate-700">
+                        <div className="mt-1 h-2 rounded-full bg-line">
                             <motion.div
-                                className="h-2 rounded-full bg-ciberblue"
+                                className="h-2 rounded-full bg-accent"
                                 initial={still ? false : { width: "100%" }}
                                 animate={{ width: `${(it.to / it.from) * 100}%` }}
                                 transition={{ duration: 0.8, delay: 0.3 + i * 0.2 }}
@@ -111,12 +111,12 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
                     transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
                     className="shrink-0"
                 >
-                    <Gauge className="h-14 w-14 text-ciberblue" />
+                    <Gauge className="h-14 w-14 text-accent" />
                 </motion.div>
                 <div>
-                    <p className="text-lg font-bold text-white">{s.reminder.km}</p>
-                    <p className="text-sm text-sky-200">{s.reminder.date}</p>
-                    <p className="mt-1 text-xs text-slate-400">{s.reminder.note}</p>
+                    <p className="text-lg font-bold text-ink">{s.reminder.km}</p>
+                    <p className="text-sm text-ink">{s.reminder.date}</p>
+                    <p className="mt-1 text-xs text-dim">{s.reminder.note}</p>
                 </div>
             </div>
         );
@@ -127,7 +127,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
                     initial={still ? false : { opacity: 0, y: 14, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ delay: 0.3, type: "spring", stiffness: 260, damping: 20 }}
-                    className="ml-auto max-w-[90%] rounded-lg rounded-tr-none bg-[#005c4b] px-3 py-2 text-sm text-white"
+                    className="ml-auto max-w-[90%] rounded-lg rounded-tr-none bg-[#005c4b] px-3 py-2 text-sm text-ink"
                 >
                     {s.message}
                     <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-emerald-200">
@@ -146,13 +146,13 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
                         initial={still ? false : { x: 40, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ delay: i * 0.15 }}
-                        className="rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-200"
+                        className="bg-raised px-3 py-2 text-sm text-ink"
                     >
                         {it}
                     </motion.div>
                 ))}
                 <motion.p
-                    className="pt-1 text-xs font-semibold text-amber-300"
+                    className="pt-1 text-xs font-semibold text-accent"
                     animate={still ? undefined : { opacity: [1, 0.4, 1] }}
                     transition={{ duration: 1.6, repeat: Infinity }}
                 >
@@ -166,7 +166,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
                 {s.methods?.map((m, i) => (
                     <motion.div
                         key={m}
-                        className={`rounded-lg border-2 p-3 text-center text-sm ${i === 0 ? "border-ciberblue bg-sky-400/10 text-white" : "border-slate-700 text-slate-400"}`}
+                        className={`border-2 p-3 text-center text-sm ${i === 0 ? "border-accent bg-raised text-ink" : "border-line text-dim"}`}
                         animate={still || i ? undefined : { scale: [1, 1.05, 1] }}
                         transition={{ duration: 1.4, repeat: Infinity }}
                     >
@@ -179,12 +179,12 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
     if (v === "queue")
         return (
             <div>
-                <p className="mb-2 text-xs text-slate-400">{s.queue}</p>
-                <div className="flex gap-2 overflow-hidden rounded-lg bg-slate-800 p-2">
+                <p className="mb-2 text-xs text-dim">{s.queue}</p>
+                <div className="flex gap-2 overflow-hidden bg-raised p-2">
                     {[0, 1, 2, 3].map((i) => (
                         <motion.div
                             key={i}
-                            className={`h-9 w-14 shrink-0 rounded-md ${i === 0 ? "bg-ciberblue" : "bg-slate-600"}`}
+                            className={`h-9 w-14 shrink-0 ${i === 0 ? "bg-accent" : "bg-dim"}`}
                             animate={still ? undefined : { x: [-70, 0], opacity: [0, 1] }}
                             transition={{ duration: 0.6, delay: i * 0.2, repeat: Infinity, repeatDelay: 1.6 }}
                         />
@@ -195,19 +195,19 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
     if (v === "live")
         return (
             <div className="relative flex items-center justify-between gap-3">
-                <div className="rounded-lg bg-slate-800 p-3 text-center text-xs text-slate-300">
-                    <Store className="mx-auto mb-1 h-6 w-6 text-sky-200" />
+                <div className="bg-raised p-3 text-center text-xs text-mute">
+                    <Store className="mx-auto mb-1 h-6 w-6 text-ink" />
                     Panel
                 </div>
-                <div className="relative h-1 flex-1 rounded bg-slate-700">
+                <div className="relative h-1 flex-1 rounded bg-line">
                     <motion.div
-                        className="absolute -top-1 h-3 w-3 rounded-full bg-ciberblue"
+                        className="absolute -top-1 h-3 w-3 rounded-full bg-accent"
                         animate={still ? { left: "50%" } : { left: ["100%", "0%"] }}
                         transition={{ duration: 1.1, repeat: Infinity, ease: "easeIn" }}
                     />
                 </div>
                 <motion.div
-                    className="flex items-center gap-1 rounded-lg bg-ciberblue px-3 py-2 text-xs font-bold text-slate-950"
+                    className="flex items-center gap-1 bg-accent px-3 py-2 text-xs font-bold text-accent-ink"
                     animate={still ? undefined : { y: [0, -4, 0] }}
                     transition={{ duration: 1.1, repeat: Infinity }}
                 >
@@ -220,7 +220,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
         <div>
             <div className="flex items-center gap-1">
                 {statuses.map((x, i) => (
-                    <div key={x} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${i <= st ? "bg-ciberblue" : "bg-slate-700"}`} />
+                    <div key={x} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${i <= st ? "bg-accent" : "bg-line"}`} />
                 ))}
             </div>
             <AnimatePresence mode="wait">
@@ -229,7 +229,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolea
                     initial={still ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={still ? undefined : { opacity: 0, y: -8 }}
-                    className="mt-3 inline-block rounded-full bg-sky-400/15 px-3 py-1 text-sm font-bold text-sky-200"
+                    className="mt-3 inline-block rounded-full bg-raised px-3 py-1 text-sm font-bold text-ink"
                 >
                     {statuses[st]}
                 </motion.p>
@@ -261,15 +261,15 @@ const OrderStory = ({ story }: { story: Story }) => {
 
     return (
         <div className="text-left">
-            <h4 className="text-center text-lg font-bold font-[Orbitron] text-white">{story.title}</h4>
-            <p className="mt-1 text-center text-sm text-slate-400">{story.hint}</p>
+            <h4 className="text-center text-lg font-bold display text-ink">{story.title}</h4>
+            <p className="mt-1 text-center text-sm text-dim">{story.hint}</p>
             <div className="mt-5 grid grid-cols-1 md:grid-cols-2 md:gap-8">
-                <div className="sticky -top-6 z-10 -mx-6 self-start bg-slate-950 px-6 pb-3 pt-6 md:mx-0 md:px-0 md:pb-0">
-                    <div className="mx-auto w-full max-w-xs rounded-[2rem] border-2 border-sky-400/40 bg-slate-900 p-4 shadow-[0_0_30px_#38bdf830]">
-                        <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-slate-700" />
+                <div className="sticky -top-6 z-10 -mx-6 self-start bg-bg px-6 pb-3 pt-6 md:mx-0 md:px-0 md:pb-0">
+                    <div className="mx-auto w-full max-w-xs rounded-[2rem] border-2 border-line bg-surface p-4">
+                        <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-line" />
                         <div className="mb-3 flex items-center justify-between">
-                            <span className="text-sm font-bold text-white">{story.sample.header}</span>
-                            <span className="text-xs text-slate-400">
+                            <span className="text-sm font-bold text-ink">{story.sample.header}</span>
+                            <span className="text-xs text-dim">
                                 {active + 1}/{story.steps.length}
                             </span>
                         </div>
@@ -299,9 +299,8 @@ const OrderStory = ({ story }: { story: Story }) => {
                             className="flex min-h-[38vh] flex-col justify-center py-6"
                         >
                             <motion.div animate={{ opacity: i === active ? 1 : 0.35, x: i === active ? 0 : -6 }} transition={{ duration: 0.3 }}>
-                                <p className="text-xs font-bold text-ciberblue">0{i + 1}</p>
-                                <p className="mt-1 text-xl font-bold text-white">{st.title}</p>
-                                <p className="mt-1 text-slate-300">{st.text}</p>
+                                <p className="mt-1 text-xl font-bold text-ink">{st.title}</p>
+                                <p className="mt-1 text-mute">{st.text}</p>
                             </motion.div>
                         </div>
                     ))}
