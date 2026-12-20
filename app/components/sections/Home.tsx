@@ -1,102 +1,129 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { Car, Moto, Truck } from "../Drawings";
+import { motion } from "framer-motion";
+import TechCube from "../TechCube";
+import { useEffect, useRef, useState } from "react";
 
-/** Una línea del nombre: cada letra cae y se ensancha con el eje de ancho de Archivo. */
-const KineticLine = ({ text, delay, still }: { text: string; delay: number; still: boolean }) => (
-    <span className="block whitespace-nowrap" aria-hidden="true">
-        {text.split("").map((ch, i) =>
-            still ? (
-                <span key={i}>{ch}</span>
-            ) : (
-                <motion.span
-                    key={i}
-                    className="inline-block"
-                    initial={{ y: "0.6em", opacity: 0, fontVariationSettings: '"wdth" 62' }}
-                    animate={{ y: "0em", opacity: 1, fontVariationSettings: '"wdth" 125' }}
-                    transition={{ duration: 0.9, delay: delay + i * 0.045, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    {ch}
-                </motion.span>
-            )
-        )}
-    </span>
-);
+const outlineBtn =
+    "text-base sm:text-lg font-medium border border-ciberblue/70 bg-sky-400/5 rounded-lg px-5 py-2.5 text-center text-white whitespace-nowrap transition-all duration-300 hover:bg-sky-400/15 hover:border-ciberblue hover:shadow-[0_0_20px_#38bdf860] focus:outline-none focus:ring-2 focus:ring-ciberblue";
 
 const Home = () => {
     const { t } = useLanguage();
     const ref = useRef<HTMLElement>(null);
-    const still = useReducedMotion() ?? false;
-    const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+    const [visible, setVisible] = useState(true);
 
-    // Parallax: cada capa se mueve a su propia velocidad.
-    const firstX = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "-18%"]);
-    const lastX = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "14%"]);
-    const backY = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "45%"]);
-    const truckX = useTransform(scrollYProgress, [0, 1], ["0vw", still ? "0vw" : "30vw"]);
-    const carX = useTransform(scrollYProgress, [0, 1], ["0vw", still ? "0vw" : "16vw"]);
-    const motoX = useTransform(scrollYProgress, [0, 1], ["0vw", still ? "0vw" : "24vw"]);
+    // Pausa la grilla y el cubo cuando el inicio sale de pantalla.
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
 
     return (
-        <section ref={ref} id="home" className="relative flex flex-col overflow-hidden pt-24 md:min-h-[100svh]">
-            {/* Capa de fondo: la palabra del oficio, muy grande y apenas visible */}
-            <motion.p
-                style={{ y: backY }}
-                className="display outline-text pointer-events-none absolute -right-[4vw] top-[14%] select-none text-[34vw] md:text-[24vw]"
-                aria-hidden="true"
-            >
-                stack
-            </motion.p>
-
-            <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 md:px-8">
-                <h1 className="display text-[12.5vw] text-ink md:text-[10vw] lg:text-[9rem]">
-                    <span className="sr-only">Nicolas Bakanowski</span>
-                    <motion.span style={{ x: firstX }} className="block">
-                        <KineticLine text="Nicolas" delay={0.1} still={still} />
-                    </motion.span>
-                    <motion.span style={{ x: lastX }} className="block text-accent">
-                        <KineticLine text="Bakanowski" delay={0.35} still={still} />
-                    </motion.span>
-                </h1>
-
-                <div className="mt-auto flex flex-col gap-6 pt-12 md:flex-row md:items-end md:justify-between">
-                    <div>
-                        <p className="text-xl text-ink md:text-2xl">{t.home.role}</p>
-                        <p className="mt-1 text-mute">{t.home.stack}</p>
-                    </div>
-                    <nav className="flex flex-wrap gap-x-6 gap-y-2 text-mute md:pb-1" aria-label={t.home.linksLabel}>
-                        <a href="#projects" className="text-link">
-                            {t.home.seeProjects}
-                        </a>
-                        <a href={t.cv.href} download className="text-link">
-                            {t.cv.download}
-                        </a>
-                        <a href="#contact" className="text-link">
-                            {t.home.contactMe}
-                        </a>
-                    </nav>
+        <section ref={ref} id="home" className={`${visible ? "" : "is-paused "}relative flex flex-col justify-center min-h-screen overflow-hidden px-6 pt-20 pb-10`}>
+            {/* Fondo: luces, grilla en perspectiva y degradado */}
+            <div className="absolute inset-0" aria-hidden>
+                <div className="grid-floor">
+                    <div className="grid-floor-plane" />
                 </div>
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.18),transparent_60%)]" />
+                <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.22),transparent_65%)]" />
+                <div className="absolute top-1/4 -right-40 w-[38rem] h-[38rem] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.16),transparent_65%)]" />
+                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-b from-transparent to-ciberbackdark" />
             </div>
 
-            {/* La ruta: los vehículos de los proyectos avanzan a distinta velocidad */}
-            <div className="relative mt-12 h-36 md:h-44" aria-hidden="true">
-                <div className="absolute inset-x-0 bottom-6 border-t border-line" />
-                <div className="absolute inset-x-0 bottom-3 flex gap-10 px-5 text-line">
-                    {Array.from({ length: 24 }, (_, i) => (
-                        <span key={i} className="h-0.5 w-10 shrink-0 bg-line" />
-                    ))}
+            <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-12 items-center">
+                {/* Texto */}
+                <div className="text-left">
+                    <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="inline-flex items-center gap-2 mb-6 rounded-full border border-ciberblue/40 bg-sky-400/10 px-4 py-1.5 font-[Inter] text-sm text-sky-100"
+                    >
+                        <span className="relative flex h-2.5 w-2.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ciberblue opacity-75" />
+                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ciberblue" />
+                        </span>
+                        {t.home.status}
+                    </motion.div>
+
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 1 }}
+                        className="mb-3 font-[Orbitron] text-ciberblue text-sm sm:text-base tracking-[0.25em] uppercase"
+                    >
+                        Nicolas Bakanowski
+                    </motion.p>
+                    <motion.h1
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.9 }}
+                        className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-[Orbitron] leading-tight text-white"
+                    >
+                        {t.home.titleStart}{" "}
+                        <span className="bg-gradient-to-r from-sky-300 via-ciberblue to-indigo-400 bg-clip-text text-transparent">
+                            {t.home.titleHighlight}
+                        </span>
+                    </motion.h1>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 0.3 }}
+                        className="mt-6 text-slate-300 font-[Inter] text-lg sm:text-xl max-w-xl"
+                    >
+                        {t.home.subtitle}
+                    </motion.p>
+                    <motion.a
+                        href="#about"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 1, delay: 0.5 }}
+                        className="group mt-3 inline-flex items-center gap-2 font-[Inter] text-ciberblue hover:text-sky-300 transition-colors"
+                    >
+                        {t.home.moreAboutMe}
+                        <span className="inline-block transition-transform group-hover:translate-y-1">↓</span>
+                    </motion.a>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 0.6 }}
+                        className="flex flex-col sm:flex-row gap-4 pt-10 w-full sm:w-auto"
+                    >
+                        <a
+                            href={t.cv.href}
+                            download
+                            className="text-base sm:text-lg font-semibold bg-ciberblue text-slate-950 rounded-lg px-5 py-2.5 text-center whitespace-nowrap transition-all duration-300 hover:bg-sky-300 shadow-[0_0_20px_#38bdf860] hover:shadow-[0_0_30px_#38bdf8]"
+                        >
+                            {t.cv.download}
+                        </a>
+                        <a href="#projects" className={outlineBtn}>
+                            {t.home.seeProjects}
+                        </a>
+                        <a href="#contact" className={outlineBtn}>
+                            {t.home.contactMe}
+                        </a>
+                    </motion.div>
                 </div>
-                <motion.div style={{ x: carX }} className="absolute bottom-6 left-[44%] w-28 text-dim md:w-40">
-                    <Car className="w-full" />
-                </motion.div>
-                <motion.div style={{ x: truckX }} className="absolute bottom-6 left-[2%] w-40 text-mute md:w-60">
-                    <Truck className="w-full" />
-                </motion.div>
-                <motion.div style={{ x: motoX }} className="absolute bottom-6 left-[74%] w-16 text-accent md:w-24">
-                    <Moto className="w-full" />
+
+                {/* Cubo 3D */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1.2, delay: 0.4 }}
+                    className="flex justify-center lg:justify-end -mt-4 sm:mt-0"
+                >
+                    <div className="sm:hidden">
+                        <TechCube size={110} />
+                    </div>
+                    <div className="hidden sm:block">
+                        <TechCube size={170} />
+                    </div>
                 </motion.div>
             </div>
         </section>
