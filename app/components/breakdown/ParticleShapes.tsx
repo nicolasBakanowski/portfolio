@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-export type ParticleShape = "bottle" | "bag" | "pin";
+export type ParticleShape = "bottle" | "bag" | "pin" | "drop" | "car" | "bell";
 
 type Particle = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; hue: number };
 
@@ -31,6 +31,40 @@ const drawShape = (ctx: CanvasRenderingContext2D, shape: ParticleShape, w: numbe
         ctx.lineWidth = 12 * s;
         ctx.arc(x, y - 40 * s, 34 * s, Math.PI, 0);
         ctx.stroke();
+    } else if (shape === "drop") {
+        ctx.moveTo(x, y - 110 * s);
+        ctx.bezierCurveTo(x + 20 * s, y - 70 * s, x + 70 * s, y - 10 * s, x + 70 * s, y + 35 * s);
+        ctx.arc(x, y + 35 * s, 70 * s, 0, Math.PI);
+        ctx.bezierCurveTo(x - 70 * s, y - 10 * s, x - 20 * s, y - 70 * s, x, y - 110 * s);
+        ctx.fill();
+    } else if (shape === "car") {
+        ctx.roundRect(x - 120 * s, y - 10 * s, 240 * s, 60 * s, 18 * s);
+        ctx.moveTo(x - 70 * s, y - 8 * s);
+        ctx.lineTo(x - 40 * s, y - 60 * s);
+        ctx.lineTo(x + 45 * s, y - 60 * s);
+        ctx.lineTo(x + 80 * s, y - 8 * s);
+        ctx.fill();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x - 70 * s, y + 52 * s, 30 * s, 0, Math.PI * 2);
+        ctx.arc(x + 70 * s, y + 52 * s, 30 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.beginPath();
+        ctx.arc(x - 70 * s, y + 52 * s, 22 * s, 0, Math.PI * 2);
+        ctx.arc(x + 70 * s, y + 52 * s, 22 * s, 0, Math.PI * 2);
+        ctx.fill();
+    } else if (shape === "bell") {
+        ctx.moveTo(x - 75 * s, y + 55 * s);
+        ctx.quadraticCurveTo(x - 55 * s, y + 30 * s, x - 55 * s, y - 20 * s);
+        ctx.bezierCurveTo(x - 55 * s, y - 85 * s, x + 55 * s, y - 85 * s, x + 55 * s, y - 20 * s);
+        ctx.quadraticCurveTo(x + 55 * s, y + 30 * s, x + 75 * s, y + 55 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, y + 72 * s, 18 * s, 0, Math.PI * 2);
+        ctx.arc(x, y - 88 * s, 12 * s, 0, Math.PI * 2);
+        ctx.fill();
     } else {
         ctx.arc(x, y - 30 * s, 58 * s, 0, Math.PI * 2);
         ctx.moveTo(x - 50 * s, y);

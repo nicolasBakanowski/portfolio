@@ -2,29 +2,145 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Bell, CreditCard, Store, Wallet } from "lucide-react";
+import { Bell, Check, CreditCard, Gauge, MessageCircle, Search, Store, Wallet } from "lucide-react";
 
-export type StoryVisual = "cart" | "pay" | "queue" | "live" | "status";
+export type StoryVisual = "cart" | "pay" | "queue" | "live" | "status" | "plate" | "checklist" | "stock" | "reminder" | "whatsapp";
+/** Datos de ejemplo que muestran las pantallas; cada historia usa solo los que necesita. */
+export type StorySample = {
+    header: string;
+    items?: string[];
+    reserved?: string;
+    methods?: [string, string];
+    queue?: string;
+    toast?: string;
+    statuses?: string[];
+    plate?: string;
+    vehicle?: string;
+    history?: string[];
+    checklist?: string[];
+    stock?: { name: string; from: number; to: number }[];
+    reminder?: { km: string; date: string; note: string };
+    message?: string;
+};
 export type Story = {
     title: string;
     hint: string;
     steps: { title: string; text: string; visual: StoryVisual }[];
-    sample: { order: string; items: string[]; reserved: string; methods: [string, string]; queue: string; toast: string; statuses: string[] };
+    sample: StorySample;
 };
 
 /** Pantalla ilustrada que acompaña a cada paso de la historia. */
-const Visual = ({ v, s, still }: { v: StoryVisual; s: Story["sample"]; still: boolean }) => {
+const Visual = ({ v, s, still }: { v: StoryVisual; s: StorySample; still: boolean }) => {
     const [st, setSt] = useState(0);
+    const statuses = s.statuses ?? [];
     useEffect(() => {
-        if (v !== "status" || still) return;
-        const t = setInterval(() => setSt((n) => (n + 1) % s.statuses.length), 1100);
+        if (v !== "status" || still || !statuses.length) return;
+        const t = setInterval(() => setSt((n) => (n + 1) % statuses.length), 1100);
         return () => clearInterval(t);
-    }, [v, still, s.statuses.length]);
+    }, [v, still, statuses.length]);
+
+    if (v === "plate")
+        return (
+            <div>
+                <div className="flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2">
+                    <Search className="h-4 w-4 text-slate-400" />
+                    <span className="rounded border-2 border-slate-200 bg-white px-2 font-mono text-sm font-bold tracking-widest text-slate-900">{s.plate}</span>
+                </div>
+                <p className="mt-2 text-sm font-bold text-white">{s.vehicle}</p>
+                <div className="mt-1 space-y-1">
+                    {s.history?.map((h, i) => (
+                        <motion.p
+                            key={h}
+                            initial={still ? false : { opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 + i * 0.15 }}
+                            className="text-xs text-slate-400"
+                        >
+                            {h}
+                        </motion.p>
+                    ))}
+                </div>
+            </div>
+        );
+    if (v === "checklist")
+        return (
+            <div className="space-y-2">
+                {s.checklist?.map((c, i) => (
+                    <div key={c} className="flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-200">
+                        <motion.span
+                            className="grid h-5 w-5 place-items-center rounded bg-ciberblue text-slate-950"
+                            initial={still ? false : { scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ delay: 0.25 + i * 0.3, type: "spring", stiffness: 400, damping: 15 }}
+                        >
+                            <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                        </motion.span>
+                        {c}
+                    </div>
+                ))}
+            </div>
+        );
+    if (v === "stock")
+        return (
+            <div className="space-y-3">
+                {s.stock?.map((it, i) => (
+                    <div key={it.name}>
+                        <div className="flex justify-between text-xs text-slate-300">
+                            <span>{it.name}</span>
+                            <motion.span initial={still ? false : { color: "#cbd5e1" }} animate={{ color: "#38bdf8" }} transition={{ delay: 0.8 }}>
+                                {it.from} → {it.to}
+                            </motion.span>
+                        </div>
+                        <div className="mt-1 h-2 rounded-full bg-slate-700">
+                            <motion.div
+                                className="h-2 rounded-full bg-ciberblue"
+                                initial={still ? false : { width: "100%" }}
+                                animate={{ width: `${(it.to / it.from) * 100}%` }}
+                                transition={{ duration: 0.8, delay: 0.3 + i * 0.2 }}
+                            />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    if (v === "reminder" && s.reminder)
+        return (
+            <div className="flex items-center gap-3">
+                <motion.div
+                    animate={still ? undefined : { scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] }}
+                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                    className="shrink-0"
+                >
+                    <Gauge className="h-14 w-14 text-ciberblue" />
+                </motion.div>
+                <div>
+                    <p className="text-lg font-bold text-white">{s.reminder.km}</p>
+                    <p className="text-sm text-sky-200">{s.reminder.date}</p>
+                    <p className="mt-1 text-xs text-slate-400">{s.reminder.note}</p>
+                </div>
+            </div>
+        );
+    if (v === "whatsapp")
+        return (
+            <div className="rounded-xl bg-[#0b141a] p-3">
+                <motion.div
+                    initial={still ? false : { opacity: 0, y: 14, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 0.3, type: "spring", stiffness: 260, damping: 20 }}
+                    className="ml-auto max-w-[90%] rounded-lg rounded-tr-none bg-[#005c4b] px-3 py-2 text-sm text-white"
+                >
+                    {s.message}
+                    <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-emerald-200">
+                        <MessageCircle className="h-3 w-3" /> ✓✓
+                    </span>
+                </motion.div>
+            </div>
+        );
 
     if (v === "cart")
         return (
             <div className="space-y-2">
-                {s.items.map((it, i) => (
+                {s.items?.map((it, i) => (
                     <motion.div
                         key={it}
                         initial={still ? false : { x: 40, opacity: 0 }}
@@ -47,7 +163,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: Story["sample"]; still: bo
     if (v === "pay")
         return (
             <div className="grid grid-cols-2 gap-2">
-                {s.methods.map((m, i) => (
+                {s.methods?.map((m, i) => (
                     <motion.div
                         key={m}
                         className={`rounded-lg border-2 p-3 text-center text-sm ${i === 0 ? "border-ciberblue bg-sky-400/10 text-white" : "border-slate-700 text-slate-400"}`}
@@ -103,7 +219,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: Story["sample"]; still: bo
     return (
         <div>
             <div className="flex items-center gap-1">
-                {s.statuses.map((x, i) => (
+                {statuses.map((x, i) => (
                     <div key={x} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${i <= st ? "bg-ciberblue" : "bg-slate-700"}`} />
                 ))}
             </div>
@@ -115,7 +231,7 @@ const Visual = ({ v, s, still }: { v: StoryVisual; s: Story["sample"]; still: bo
                     exit={still ? undefined : { opacity: 0, y: -8 }}
                     className="mt-3 inline-block rounded-full bg-sky-400/15 px-3 py-1 text-sm font-bold text-sky-200"
                 >
-                    {s.statuses[st]}
+                    {statuses[st]}
                 </motion.p>
             </AnimatePresence>
         </div>
@@ -152,7 +268,7 @@ const OrderStory = ({ story }: { story: Story }) => {
                     <div className="mx-auto w-full max-w-xs rounded-[2rem] border-2 border-sky-400/40 bg-slate-900 p-4 shadow-[0_0_30px_#38bdf830]">
                         <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-slate-700" />
                         <div className="mb-3 flex items-center justify-between">
-                            <span className="text-sm font-bold text-white">{story.sample.order}</span>
+                            <span className="text-sm font-bold text-white">{story.sample.header}</span>
                             <span className="text-xs text-slate-400">
                                 {active + 1}/{story.steps.length}
                             </span>

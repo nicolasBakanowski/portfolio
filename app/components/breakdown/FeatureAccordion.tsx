@@ -2,11 +2,26 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CreditCard, Gift, LayoutDashboard, Radio, Store, type LucideIcon } from "lucide-react";
+import { BellRing, Boxes, CalendarClock, CreditCard, Gift, LayoutDashboard, Network, Radio, Store, Wallet, type LucideIcon } from "lucide-react";
 
-export type Feature = { icon: "store" | "card" | "live" | "gift" | "admin"; title: string; text: string };
+export type Feature = {
+    icon: "store" | "card" | "live" | "gift" | "admin" | "calendar" | "stock" | "bell" | "wallet" | "network";
+    title: string;
+    text: string;
+};
 
-const ICONS: Record<Feature["icon"], LucideIcon> = { store: Store, card: CreditCard, live: Radio, gift: Gift, admin: LayoutDashboard };
+const ICONS: Record<Feature["icon"], LucideIcon> = {
+    store: Store,
+    card: CreditCard,
+    live: Radio,
+    gift: Gift,
+    admin: LayoutDashboard,
+    calendar: CalendarClock,
+    stock: Boxes,
+    bell: BellRing,
+    wallet: Wallet,
+    network: Network,
+};
 const TINTS = ["#0ea5e9", "#6366f1", "#22d3ee", "#f59e0b", "#38bdf8"];
 
 /** Acordeón de imágenes: el panel elegido se abre y los demás se angostan. */
