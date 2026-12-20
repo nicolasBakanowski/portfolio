@@ -31,6 +31,7 @@ const Projects = () => {
     const [active, setActive] = useState(0);
     const [open, setOpen] = useState<ProjectCardProps | null>(null);
     const drag = useRef<{ x: number; r: number; moved: boolean } | null>(null);
+    const wasDrag = useRef(false);
     const ringTransform = useTransform(rot, (r) => `translateZ(${-radius}px) rotateY(${r}deg)`);
 
     useEffect(() => rot.on("change", (r) => setActive(((Math.round(-r / step) % n) + n) % n)), [rot, step, n]);
@@ -58,38 +59,44 @@ const Projects = () => {
     );
     const nearest = () => Math.round(-rot.get() / step);
 
+    // Arrastrar gira la galería. Tocar se resuelve en onClick (no en pointerup): en el
+    // celular el "click" llega después de levantar el dedo, y si el modal ya estuviera
+    // abierto ese mismo click caería sobre su fondo y lo cerraría al instante.
     const onDown = (e: React.PointerEvent) => {
+        // Tras un arrastre con el dedo el navegador no siempre manda click: se limpia acá.
+        wasDrag.current = false;
         drag.current = { x: e.clientX, r: rot.get(), moved: false };
-        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     };
     const onMove = (e: React.PointerEvent) => {
         const d = drag.current;
         if (!d) return;
         const dx = e.clientX - d.x;
-        if (Math.abs(dx) > 6) d.moved = true;
-        rot.set(d.r + dx * 0.25);
+        if (!d.moved && Math.abs(dx) > 8) {
+            d.moved = true;
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        }
+        if (d.moved) rot.set(d.r + dx * 0.25);
     };
-    const onUp = (e: React.PointerEvent) => {
+    const onUp = () => {
         const d = drag.current;
-        drag.current = null;
-        if (!d) return;
-        if (d.moved) {
+        if (d?.moved) {
+            wasDrag.current = true;
             goTo(nearest());
+        }
+        drag.current = null;
+    };
+
+    // Un toque: por posición, sin depender del hit-testing de los elementos en 3D.
+    // En el centro abre la tarjeta de adelante; a los costados gira hacia ese lado.
+    const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (wasDrag.current) {
+            wasDrag.current = false;
             return;
         }
-        // Un toque: abre la tarjeta de adelante o gira hasta la que se tocó.
-        const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-card]");
-        if (!el) return;
-        const i = Number(el.dataset.card);
-        const cur = nearest();
-        const curIdx = ((cur % n) + n) % n;
-        if (i === curIdx) setOpen(items[i]);
-        else {
-            let delta = i - curIdx;
-            if (delta > n / 2) delta -= n;
-            if (delta < -n / 2) delta += n;
-            goTo(cur + delta);
-        }
+        const box = e.currentTarget.getBoundingClientRect();
+        const dx = e.clientX - (box.left + box.width / 2);
+        if (Math.abs(dx) <= card / 2) setOpen(items[active]);
+        else goTo(nearest() + (dx > 0 ? 1 : -1));
     };
 
     const onKey = (e: React.KeyboardEvent) => {
@@ -127,6 +134,7 @@ const Projects = () => {
                 onPointerMove={onMove}
                 onPointerUp={onUp}
                 onPointerCancel={() => (drag.current = null)}
+                onClick={onClick}
                 onKeyDown={onKey}
                 tabIndex={0}
                 role="listbox"
