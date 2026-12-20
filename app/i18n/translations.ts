@@ -9,6 +9,15 @@ type Experience = {
     side: "left" | "right";
 };
 
+export type Breakdown = {
+    layersTitle: string;
+    hint: string;
+    flowTitle: string;
+    layers: { name: string; tech: string; text: string }[];
+    flow: { title: string; text: string }[];
+    stats: { value: number; label: string }[];
+};
+
 type Project = {
     title: string;
     description: string;
@@ -16,6 +25,7 @@ type Project = {
     tags: string[];
     link?: string;
     badge?: string;
+    breakdown?: Breakdown;
 };
 
 export type Dictionary = {
@@ -160,6 +170,32 @@ export const translations: Record<Lang, Dictionary> = {
                         "Órdenes de trabajo con roles para recepción, mecánicos y revisores; facturación con múltiples medios de pago y transacciones atómicas; reportes financieros de productividad, balances y liquidaciones. Autenticación JWT/OAuth2, documentación con Swagger, tests con pytest y entornos con Docker Compose. Desarrollado en equipo de 2 y vendido.",
                     tags: tags.ayrefren,
                     badge: "Vendido",
+                    breakdown: {
+                        layersTitle: "Cómo está armado",
+                        hint: "Tocá una capa para ver qué hace.",
+                        flowTitle: "Del ingreso al cobro",
+                        layers: [
+                            { name: "Datos", tech: "PostgreSQL · Alembic", text: "17 tablas con la orden de trabajo en el centro y migraciones versionadas." },
+                            { name: "Negocio", tech: "Services · Repositorios", text: "IVA, recargos por comprobante, estados de la orden y reportes financieros." },
+                            { name: "API", tech: "FastAPI · JWT", text: "51 endpoints REST con permisos por rol, documentados con Swagger." },
+                            { name: "Estado", tech: "Redux Toolkit", text: "Un store por dominio que guarda el borrador de cada orden mientras se arma." },
+                            { name: "Pantallas", tech: "Next.js · React", text: "Un panel para recepción y otro para administración, según quién entra." },
+                        ],
+                        flow: [
+                            { title: "Ingreso", text: "Cliente y patente" },
+                            { title: "Presupuesto", text: "Tareas y repuestos" },
+                            { title: "Taller", text: "Mecánicos por área" },
+                            { title: "Control", text: "El revisor cierra" },
+                            { title: "Factura", text: "A, C o remito" },
+                            { title: "Cobro", text: "Pagos parciales" },
+                        ],
+                        stats: [
+                            { value: 51, label: "endpoints" },
+                            { value: 17, label: "tablas" },
+                            { value: 10, label: "reportes" },
+                            { value: 73, label: "tests" },
+                        ],
+                    },
                 },
                 {
                     title: "VueltaBuena",
@@ -319,6 +355,32 @@ export const translations: Record<Lang, Dictionary> = {
                         "Work orders with roles for front desk, mechanics and inspectors; invoicing with multiple payment methods and atomic transactions; financial reports for productivity, balances and payouts. JWT/OAuth2 authentication, Swagger docs, pytest tests and Docker Compose environments. Built by a team of 2 and sold.",
                     tags: tags.ayrefren,
                     badge: "Sold",
+                    breakdown: {
+                        layersTitle: "How it's built",
+                        hint: "Tap a layer to see what it does.",
+                        flowTitle: "From check-in to payment",
+                        layers: [
+                            { name: "Data", tech: "PostgreSQL · Alembic", text: "17 tables centered on the work order, with versioned migrations." },
+                            { name: "Business", tech: "Services · Repositories", text: "Taxes, surcharges per invoice type, order states and financial reports." },
+                            { name: "API", tech: "FastAPI · JWT", text: "51 REST endpoints with role-based permissions, documented with Swagger." },
+                            { name: "State", tech: "Redux Toolkit", text: "One store per domain that keeps each order's draft while it's being built." },
+                            { name: "Screens", tech: "Next.js · React", text: "One panel for the front desk and one for admin, depending on who signs in." },
+                        ],
+                        flow: [
+                            { title: "Check-in", text: "Customer and plate" },
+                            { title: "Quote", text: "Tasks and parts" },
+                            { title: "Workshop", text: "Mechanics by area" },
+                            { title: "Review", text: "Inspector closes it" },
+                            { title: "Invoice", text: "Invoice or delivery note" },
+                            { title: "Payment", text: "Partial payments" },
+                        ],
+                        stats: [
+                            { value: 51, label: "endpoints" },
+                            { value: 17, label: "tables" },
+                            { value: 10, label: "reports" },
+                            { value: 73, label: "tests" },
+                        ],
+                    },
                 },
                 {
                     title: "VueltaBuena",

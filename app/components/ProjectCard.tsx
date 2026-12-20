@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import Image from "next/image";
 import TiltCard from "./TiltCard";
+import ProjectBreakdown from "./ProjectBreakdown";
+import type { Breakdown } from "../i18n/translations";
 
 interface ProjectCardProps {
     title: string;
@@ -13,9 +15,10 @@ interface ProjectCardProps {
     link?: string;
     badge?: string;
     image?: string;
+    breakdown?: Breakdown;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, tags, link, badge, image }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, tags, link, badge, image, breakdown }) => {
     const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
 
@@ -59,7 +62,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                     onClick={() => setIsOpen(false)}
                 >
                     <motion.div
-                        className="bg-slate-950/90 backdrop-blur-xl border border-ciberblue shadow-[0_0_20px_#38bdf8] rounded-2xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto flex flex-col items-center text-center"
+                        className={`bg-slate-950/90 backdrop-blur-xl border border-ciberblue shadow-[0_0_20px_#38bdf8] rounded-2xl p-6 w-full ${breakdown ? "max-w-4xl" : "max-w-3xl"} max-h-[90vh] overflow-y-auto flex flex-col items-center text-center`}
                         initial={{ scale: 0, x: "-50%", y: "-50%" }}
                         animate={{ scale: 1, x: "0%", y: "0%" }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
@@ -69,7 +72,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, details, 
                             <Image src={image} alt={`${t.projects.screenshotOf} ${title}`} width={800} height={450} className="rounded-md mb-5 border border-ciberblue/40" />
                         )}
                         <h3 className="text-2xl font-bold font-[Orbitron] neon-text-white mb-4">{title}</h3>
-                        <p className="text-gray-300 text-base font-[Inter] mb-5">{details}</p>
+                        {breakdown ? (
+                            <>
+                                <p className="text-gray-300 text-base font-[Inter] mb-4">{description}</p>
+                                <div className="w-full mb-6">
+                                    <ProjectBreakdown data={breakdown} />
+                                </div>
+                            </>
+                        ) : (
+                            <p className="text-gray-300 text-base font-[Inter] mb-5">{details}</p>
+                        )}
                         <div className="flex flex-wrap justify-center gap-2 mb-6">
                             {tags.map((tag) => (
                                 <span key={tag} className="text-xs font-[Inter] text-sky-100 border border-sky-400/40 bg-sky-400/5 rounded px-2 py-1">
